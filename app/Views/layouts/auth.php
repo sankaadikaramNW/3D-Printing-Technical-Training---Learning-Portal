@@ -8,6 +8,8 @@ use App\Core\View;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle ?? 'SLAF Administrator Authentication') ?></title>
+    <link rel="icon" type="image/x-icon" href="<?= Helper::asset('assets/img/favicon.ico') ?>?v=20261207">
+    <link rel="shortcut icon" type="image/x-icon" href="<?= Helper::asset('assets/img/favicon.ico') ?>?v=20261207">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

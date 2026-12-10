@@ -14,7 +14,7 @@ class TrainingController extends Controller
 
         $this->render('pages.training_index', [
             'pageTitle' => 'Structured Training Modules & Curriculum',
-            'metaDescription' => '8-module progressive engineering curriculum for hands-on FDM 3D printing and additive manufacturing technical training.',
+            'metaDescription' => '9-module progressive engineering curriculum for hands-on FDM 3D printing and Creality Ender-3 Pro technical training.',
             'modules' => $modules
         ]);
     }

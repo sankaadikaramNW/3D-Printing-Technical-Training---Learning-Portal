@@ -16,58 +16,33 @@ if (!function_exists('isActive')) {
 }
 ?>
 
-<!-- Top Historic Milestone Announcement Banner -->
-<div class="bg-[#0A2540] text-slate-200 text-xs py-2.5 px-4 border-b border-slate-800">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2">
-        <div class="flex items-center space-x-2 text-center md:text-left">
-            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-blue-600 text-white uppercase tracking-wider shrink-0">
-                SLAF Historic Milestone
-            </span>
-            <span class="font-medium text-slate-200 text-xs truncate max-w-2xl">
-                Very First Official Additive Manufacturing & 3D Printing Concept in Sri Lanka Air Force History
-            </span>
-        </div>
-        <div class="flex items-center space-x-4 text-slate-300 text-xs shrink-0">
-            <span><i class="fas fa-shield-alt text-blue-400 mr-1"></i> 4 Directorates & Trades</span>
-            <span class="hidden sm:inline text-slate-600">|</span>
-            <a href="<?= Helper::url('preflight-checklist') ?>" class="hover:text-blue-400 transition-colors flex items-center">
-                <i class="fas fa-list-check mr-1 text-emerald-400"></i> Pre-Flight Tool
-            </a>
-            <span class="hidden sm:inline text-slate-600">|</span>
-            <a href="<?= Helper::url('admin/login') ?>" class="text-blue-400 hover:text-blue-300 font-bold transition flex items-center gap-1">
-                <i class="fas fa-lock text-[10px]"></i> Admin Portal
-            </a>
-        </div>
-    </div>
-</div>
-
 <!-- Main Sticky Header (Provider.lk-Style Unified Navigation) -->
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs transition-all" x-data="{ mobileMenu: false, searchOpen: false }">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-20 gap-4">
+        <div class="flex items-center justify-between h-20 gap-2 xl:gap-3">
             
             <!-- Brand Logo & Identity -->
-            <a href="<?= Helper::url() ?>" class="flex items-center space-x-3 group shrink-0">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#0A2540] to-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-950/20 group-hover:scale-105 transition-transform shrink-0">
-                    <i class="fas fa-cube text-xl text-blue-300"></i>
+            <a href="<?= Helper::url() ?>" class="flex items-center space-x-2.5 group shrink-0">
+                <div class="w-10 h-10 xl:w-11 xl:h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-1 shadow-md shadow-slate-900/5 group-hover:scale-105 transition-transform shrink-0 overflow-hidden">
+                    <img src="<?= Helper::asset('assets/img/ender-logo.png') ?>" alt="Ender 3 Pro Logo" class="w-full h-full object-contain">
                 </div>
-                <div class="flex flex-col">
+                <div class="flex flex-col max-w-[180px] 2xl:max-w-none">
                     <span class="text-[10px] font-black uppercase tracking-wider text-blue-600 leading-tight">Sri Lanka Air Force</span>
-                    <span class="text-base sm:text-lg font-black text-slate-900 font-heading tracking-tight group-hover:text-blue-600 transition-colors leading-tight">Additive Manufacturing Portal</span>
+                    <span class="text-sm xl:text-[15px] 2xl:text-lg font-black text-slate-900 font-heading tracking-tight group-hover:text-blue-600 transition-colors leading-tight truncate">ENDER 3 PRO Manufacturing Portal</span>
                 </div>
             </a>
 
             <!-- Desktop Navigation Menu -->
-            <nav class="hidden xl:flex items-center space-x-1 text-xs font-medium">
-                <a href="<?= Helper::url() ?>" class="px-3 py-2 rounded-xl transition-all whitespace-nowrap <?= isActive('/', $uri) ?>">
+            <nav class="hidden xl:flex items-center space-x-0.5 text-xs font-medium">
+                <a href="<?= Helper::url() ?>" class="px-2 py-1.5 rounded-xl transition-all whitespace-nowrap <?= isActive('/', $uri) ?>">
                     Home
                 </a>
 
-                <!-- Directorates Dropdown -->
+                <!-- Introduction Dropdown -->
                 <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
-                    <button class="flex items-center space-x-1 px-3 py-2 rounded-xl text-slate-700 hover:text-blue-700 hover:bg-slate-50 transition-all whitespace-nowrap <?= (strpos($uri, '/directorate') === 0) ? 'bg-blue-50 text-blue-700 font-bold' : '' ?>">
-                        <span>Directorates</span>
-                        <i class="fas fa-chevron-down text-[10px] ml-1 transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
+                    <button class="flex items-center space-x-1 px-2 py-1.5 rounded-xl text-slate-700 hover:text-blue-700 hover:bg-slate-50 transition-all whitespace-nowrap <?= (strpos($uri, '/project-team') === 0 || strpos($uri, '/project-report') === 0 || strpos($uri, '/project-implementation-plan') === 0 || strpos($uri, '/competency-project-role') === 0) ? 'bg-blue-50 text-blue-700 font-bold' : '' ?>">
+                        <span>Introduction</span>
+                        <i class="fas fa-chevron-down text-[10px] ml-0.5 transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
                     </button>
                     <div x-show="open" 
                          x-transition:enter="transition ease-out duration-150"
@@ -76,48 +51,43 @@ if (!function_exists('isActive')) {
                          x-transition:leave="transition ease-in duration-100"
                          x-transition:leave-start="opacity-100 translate-y-0"
                          x-transition:leave-end="opacity-0 translate-y-2"
-                         class="absolute top-full left-0 w-72 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-50 mt-1">
-                        <a href="<?= Helper::url('directorates/dgce') ?>" class="flex items-start space-x-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
-                            <i class="fas fa-building text-emerald-600 mt-1"></i>
+                         class="absolute top-full left-0 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-50 mt-1">
+                        <a href="<?= Helper::url('project-team') ?>" class="flex items-start space-x-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
+                            <i class="fas fa-users text-emerald-600 mt-1"></i>
                             <div>
-                                <div class="font-bold text-slate-900 text-xs">DGCE (Civil Engineering)</div>
-                                <div class="text-[11px] text-slate-500">Airfield models & conduit jigs</div>
+                                <div class="font-bold text-slate-900 text-xs">PROJECT TEAM</div>
+                                <div class="text-[11px] text-slate-500">Ender 3 3D Printer Project Team</div>
                             </div>
                         </a>
-                        <a href="<?= Helper::url('directorates/dgge') ?>" class="flex items-start space-x-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
-                            <i class="fas fa-plane text-blue-600 mt-1"></i>
+                        <a href="<?= Helper::url('project-report') ?>" class="flex items-start space-x-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
+                            <i class="fas fa-file-lines text-blue-600 mt-1"></i>
                             <div>
-                                <div class="font-bold text-slate-900 text-xs">DGGE (General Engineering)</div>
-                                <div class="text-[11px] text-slate-500">Aircraft fixtures & PA-CF parts</div>
+                                <div class="font-bold text-slate-900 text-xs">PROJECT REPORT</div>
+                                <div class="text-[11px] text-slate-500">Complete Ender-3 Pro engineering report</div>
                             </div>
                         </a>
-                        <a href="<?= Helper::url('directorates/dgp') ?>" class="flex items-start space-x-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
-                            <i class="fas fa-database text-indigo-600 mt-1"></i>
+                        <a href="<?= Helper::url('project-implementation-plan') ?>" class="flex items-start space-x-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
+                            <i class="fas fa-diagram-project text-indigo-600 mt-1"></i>
                             <div>
-                                <div class="font-bold text-slate-900 text-xs">DGP (Planning)</div>
-                                <div class="text-[11px] text-slate-500">Digital CAD twin repositories</div>
+                                <div class="font-bold text-slate-900 text-xs">Project Implementation Plan</div>
+                                <div class="text-[11px] text-slate-500">Project planning and implementation for practical training</div>
                             </div>
                         </a>
-                        <a href="<?= Helper::url('directorates/itav') ?>" class="flex items-start space-x-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
-                            <i class="fas fa-microchip text-sky-600 mt-1"></i>
+                        <a href="<?= Helper::url('competency-project-role') ?>" class="flex items-start space-x-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
+                            <i class="fas fa-gears text-sky-600 mt-1"></i>
                             <div>
-                                <div class="font-bold text-slate-900 text-xs">IT & Avionics Trade</div>
-                                <div class="text-[11px] text-slate-500">Radar pods & drone payloads</div>
+                                <div class="font-bold text-slate-900 text-xs">Competency Part of the project Role</div>
+                                <div class="text-[11px] text-slate-500">Capability &amp; Workflow</div>
                             </div>
                         </a>
-                        <div class="border-t border-slate-100 mt-1 pt-1">
-                            <a href="<?= Helper::url('directorates') ?>" class="block text-center py-1.5 text-xs font-bold text-blue-600 hover:underline">
-                                View All 4 Defense Tracks &rarr;
-                            </a>
-                        </div>
                     </div>
                 </div>
 
                 <!-- Interactive App Tools Dropdown -->
                 <div class="relative" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
-                    <button class="flex items-center space-x-1 px-3 py-2 rounded-xl text-slate-700 hover:text-blue-700 hover:bg-slate-50 transition-all whitespace-nowrap <?= (strpos($uri, '/slicing-simulator') === 0 || strpos($uri, '/hardware-anatomy') === 0 || strpos($uri, '/preflight-checklist') === 0) ? 'bg-blue-50 text-blue-700 font-bold' : '' ?>">
+                    <button class="flex items-center space-x-1 px-2 py-1.5 rounded-xl text-slate-700 hover:text-blue-700 hover:bg-slate-50 transition-all whitespace-nowrap <?= (strpos($uri, '/slicing-simulator') === 0 || strpos($uri, '/hardware-anatomy') === 0 || strpos($uri, '/3d-modeling-software') === 0) ? 'bg-blue-50 text-blue-700 font-bold' : '' ?>">
                         <span class="font-bold text-blue-700">App Tools</span>
-                        <i class="fas fa-chevron-down text-[10px] ml-1 transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
+                        <i class="fas fa-chevron-down text-[10px] ml-0.5 transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
                     </button>
                     <div x-show="open" 
                          x-transition:enter="transition ease-out duration-150"
@@ -141,44 +111,66 @@ if (!function_exists('isActive')) {
                                 <div class="text-[11px] text-slate-500">Component specs & airbase checklists</div>
                             </div>
                         </a>
-                        <a href="<?= Helper::url('preflight-checklist') ?>" class="flex items-start space-x-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
-                            <i class="fas fa-list-check text-emerald-600 mt-1"></i>
+                        <a href="<?= Helper::url('3d-modeling-software') ?>" class="flex items-start space-x-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
+                            <i class="fas fa-cubes text-emerald-600 mt-1"></i>
                             <div>
-                                <div class="font-bold text-slate-900 text-xs">5-Phase Pre-Flight Checklist</div>
-                                <div class="text-[11px] text-slate-500">15-point flight qualification tool</div>
+                                <div class="font-bold text-slate-900 text-xs">3D Modeling Software</div>
+                                <div class="text-[11px] text-slate-500">Blender, 3ds Max, ZBrush &amp; SketchUp</div>
                             </div>
                         </a>
                     </div>
                 </div>
 
                 <!-- Learning & Curriculum -->
-                <a href="<?= Helper::url('training') ?>" class="px-3 py-2 rounded-xl transition-all whitespace-nowrap <?= isActive('/training', $uri) ?>">Training</a>
-                <a href="<?= Helper::url('materials') ?>" class="px-3 py-2 rounded-xl transition-all whitespace-nowrap <?= isActive('/materials', $uri) ?>">Materials</a>
-                <a href="<?= Helper::url('videos') ?>" class="px-3 py-2 rounded-xl transition-all whitespace-nowrap <?= isActive('/videos', $uri) ?>">Video Hub</a>
-                <a href="<?= Helper::url('troubleshooting') ?>" class="px-3 py-2 rounded-xl transition-all whitespace-nowrap <?= isActive('/troubleshooting', $uri) ?>">Troubleshooting</a>
-                <a href="<?= Helper::url('projects') ?>" class="px-3 py-2 rounded-xl transition-all whitespace-nowrap <?= isActive('/projects', $uri) ?>">Projects</a>
-                <a href="<?= Helper::url('quiz') ?>" class="px-3 py-2 rounded-xl transition-all whitespace-nowrap <?= isActive('/quiz', $uri) ?>">Quizzes</a>
+                <a href="<?= Helper::url('training') ?>" class="px-2 py-1.5 rounded-xl transition-all whitespace-nowrap <?= isActive('/training', $uri) ?>">Training</a>
+                <a href="<?= Helper::url('materials') ?>" class="px-2 py-1.5 rounded-xl transition-all whitespace-nowrap <?= isActive('/materials', $uri) ?>">Materials</a>
+                <a href="<?= Helper::url('videos') ?>" class="px-2 py-1.5 rounded-xl transition-all whitespace-nowrap <?= isActive('/videos', $uri) ?>">Video Hub</a>
+                <a href="<?= Helper::url('gallery') ?>" class="px-2 py-1.5 rounded-xl transition-all whitespace-nowrap <?= isActive('/gallery', $uri) ?>">Gallery</a>
+                <a href="<?= Helper::url('troubleshooting') ?>" class="px-2 py-1.5 rounded-xl transition-all whitespace-nowrap <?= isActive('/troubleshooting', $uri) ?>">Troubleshooting</a>
+                <a href="<?= Helper::url('quiz') ?>" class="px-2 py-1.5 rounded-xl transition-all whitespace-nowrap <?= isActive('/quiz', $uri) ?>">Why Learn</a>
             </nav>
 
             <!-- Actions & Instructor Admin Login Button -->
-            <div class="hidden sm:flex items-center space-x-3 shrink-0">
+            <div class="hidden sm:flex items-center space-x-2 shrink-0">
                 <button @click="searchOpen = true; $nextTick(() => document.getElementById('search-query-input')?.focus())" 
-                        class="flex items-center space-x-2 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-600 text-xs font-medium transition-all border border-slate-200/80 cursor-pointer">
-                    <i class="fas fa-search text-slate-400"></i>
-                    <span class="hidden md:inline">Search...</span>
-                    <kbd class="px-1.5 py-0.5 bg-white rounded border border-slate-300 text-[10px] text-slate-500 font-mono">Ctrl K</kbd>
+                        title="Search (Ctrl+K)"
+                        class="flex items-center space-x-1.5 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-600 text-xs font-medium transition-all border border-slate-200/80 cursor-pointer">
+                    <i class="fas fa-search text-slate-500"></i>
+                    <span class="hidden 2xl:inline">Search...</span>
+                    <kbd class="hidden 2xl:inline px-1.5 py-0.5 bg-white rounded border border-slate-300 text-[10px] text-slate-500 font-mono">Ctrl K</kbd>
                 </button>
+
+                <!-- Language Switcher Dropdown (English / Sinhala) -->
+                <div class="notranslate relative flex items-center bg-slate-100 hover:bg-slate-200/80 border border-slate-200/90 rounded-xl px-2 py-1.5 transition-all">
+                    <i class="fas fa-globe text-blue-600 text-xs mr-1.5 shrink-0"></i>
+                    <select data-lang-select
+                            aria-label="Select Language"
+                            class="bg-transparent text-slate-800 text-xs font-bold focus:outline-none cursor-pointer">
+                        <option value="en">English</option>
+                        <option value="si">සිංහල</option>
+                    </select>
+                </div>
 
                 <!-- Prominent Instructor Admin Login Button -->
                 <a href="<?= Helper::url('admin/login') ?>" 
-                   class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold tracking-wide shadow-md shadow-blue-600/20 transition-all flex items-center space-x-1.5 cursor-pointer">
+                   class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold tracking-wide shadow-md shadow-blue-600/20 transition-all flex items-center space-x-1.5 cursor-pointer">
                     <i class="fas fa-user-shield text-xs"></i>
-                    <span class="whitespace-nowrap">Instructor Admin Login</span>
+                    <span class="whitespace-nowrap hidden 2xl:inline">Instructor Admin Login</span>
+                    <span class="whitespace-nowrap 2xl:hidden">Admin Login</span>
                 </a>
             </div>
 
             <!-- Mobile Hamburger Toggle -->
             <div class="xl:hidden flex items-center space-x-2">
+                <div class="notranslate sm:hidden flex items-center bg-slate-100 border border-slate-200 rounded-xl px-2 py-1.5">
+                    <i class="fas fa-globe text-blue-600 text-xs mr-1"></i>
+                    <select data-lang-select
+                            aria-label="Select Language"
+                            class="bg-transparent text-slate-800 text-xs font-bold focus:outline-none cursor-pointer">
+                        <option value="en">EN</option>
+                        <option value="si">සිංහල</option>
+                    </select>
+                </div>
                 <button @click="searchOpen = true" class="p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">
                     <i class="fas fa-search"></i>
                 </button>
@@ -198,23 +190,23 @@ if (!function_exists('isActive')) {
          x-transition:leave-start="opacity-100 translate-y-0"
          x-transition:leave-end="opacity-0 -translate-y-4"
          class="xl:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 max-h-[80vh] overflow-y-auto shadow-2xl">
-        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider px-2 pt-2">SLAF Directorates</div>
-        <a href="<?= Helper::url('directorates/dgce') ?>" class="block px-3 py-2 rounded-lg text-slate-800 font-medium hover:bg-blue-50">DGCE - Civil Engineering</a>
-        <a href="<?= Helper::url('directorates/dgge') ?>" class="block px-3 py-2 rounded-lg text-slate-800 font-medium hover:bg-blue-50">DGGE - General Engineering</a>
-        <a href="<?= Helper::url('directorates/dgp') ?>" class="block px-3 py-2 rounded-lg text-slate-800 font-medium hover:bg-blue-50">DGP - Planning & CAD</a>
-        <a href="<?= Helper::url('directorates/itav') ?>" class="block px-3 py-2 rounded-lg text-slate-800 font-medium hover:bg-blue-50">IT & Avionics Trade</a>
+        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider px-2 pt-2">Introduction</div>
+        <a href="<?= Helper::url('project-team') ?>" class="block px-3 py-2 rounded-lg text-slate-800 font-medium hover:bg-blue-50">PROJECT TEAM</a>
+        <a href="<?= Helper::url('project-report') ?>" class="block px-3 py-2 rounded-lg text-slate-800 font-medium hover:bg-blue-50">PROJECT REPORT</a>
+        <a href="<?= Helper::url('project-implementation-plan') ?>" class="block px-3 py-2 rounded-lg text-slate-800 font-medium hover:bg-blue-50">Project Implementation Plan</a>
+        <a href="<?= Helper::url('competency-project-role') ?>" class="block px-3 py-2 rounded-lg text-slate-800 font-medium hover:bg-blue-50">Competency Part of the project Role</a>
 
         <div class="text-xs font-bold text-slate-400 uppercase tracking-wider px-2 pt-3 border-t border-slate-100">Interactive App Tools</div>
         <a href="<?= Helper::url('slicing-simulator') ?>" class="block px-3 py-2 rounded-lg text-blue-700 font-bold hover:bg-blue-50">Slicing Simulator & Cost App</a>
         <a href="<?= Helper::url('hardware-anatomy') ?>" class="block px-3 py-2 rounded-lg text-blue-700 font-bold hover:bg-blue-50">Hardware Anatomy Viewer</a>
-        <a href="<?= Helper::url('preflight-checklist') ?>" class="block px-3 py-2 rounded-lg text-blue-700 font-bold hover:bg-blue-50">5-Phase Pre-Flight Checklist</a>
+        <a href="<?= Helper::url('3d-modeling-software') ?>" class="block px-3 py-2 rounded-lg text-blue-700 font-bold hover:bg-blue-50">3D Modeling Software</a>
 
         <div class="text-xs font-bold text-slate-400 uppercase tracking-wider px-2 pt-3 border-t border-slate-100">Curriculum & Media</div>
-        <a href="<?= Helper::url('training') ?>" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">8-Module Training Syllabus</a>
+        <a href="<?= Helper::url('training') ?>" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">9-Module Training Syllabus</a>
         <a href="<?= Helper::url('videos') ?>" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Video Demonstration Hub</a>
+        <a href="<?= Helper::url('gallery') ?>" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Project &amp; Training Gallery</a>
         <a href="<?= Helper::url('troubleshooting') ?>" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Troubleshooting Matrix</a>
-        <a href="<?= Helper::url('projects') ?>" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Defense Projects Showcase</a>
-        <a href="<?= Helper::url('quiz') ?>" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Knowledge Quizzes</a>
+        <a href="<?= Helper::url('quiz') ?>" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Why Learn</a>
 
         <div class="pt-3 border-t border-slate-100">
             <a href="<?= Helper::url('admin/login') ?>" class="block text-center py-3 bg-blue-600 text-white rounded-xl font-bold text-xs">
@@ -245,7 +237,7 @@ if (!function_exists('isActive')) {
                 <button type="submit" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">Search</button>
             </form>
             <div class="p-4 bg-slate-50 text-xs text-slate-500 flex justify-between items-center">
-                <span>Quick links: <a href="<?= Helper::url('slicing-simulator') ?>" class="text-blue-600 underline ml-1">Slicing Tool</a>, <a href="<?= Helper::url('directorates/dgge') ?>" class="text-blue-600 underline ml-1">PA-CF Nylon</a>, <a href="<?= Helper::url('hardware-anatomy') ?>" class="text-blue-600 underline ml-1">Hotend</a></span>
+                <span>Quick links: <a href="<?= Helper::url('slicing-simulator') ?>" class="text-blue-600 underline ml-1">Slicing Tool</a>, <a href="<?= Helper::url('materials') ?>" class="text-blue-600 underline ml-1">Ender-3 Pro Materials</a>, <a href="<?= Helper::url('hardware-anatomy') ?>" class="text-blue-600 underline ml-1">MK8 Hotend</a></span>
                 <span class="text-slate-400">Press ESC to exit</span>
             </div>
         </div>

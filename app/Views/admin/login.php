@@ -1,7 +1,7 @@
 <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden p-8 sm:p-10 space-y-8">
     <div class="text-center space-y-2">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-blue-600/30">
-            <i class="fas fa-cube"></i>
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-white border border-slate-200 flex items-center justify-center p-1.5 shadow-lg shadow-slate-900/10 overflow-hidden">
+            <img src="<?= base_url('assets/img/ender-logo.png') ?>" alt="Ender 3 Pro Logo" class="w-full h-full object-contain">
         </div>
         <h1 class="text-2xl font-black text-slate-900 tracking-tight">Administrator Portal</h1>
         <p class="text-slate-500 text-xs font-medium">SLAF 3D Printing Training CMS & Control Panel</p>

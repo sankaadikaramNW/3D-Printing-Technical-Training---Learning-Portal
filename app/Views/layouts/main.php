@@ -10,6 +10,8 @@ use App\Core\View;
     <title><?= htmlspecialchars($pageTitle ?? 'SLAF Additive Manufacturing & 3D Printing Platform') ?></title>
     <meta name="description" content="<?= htmlspecialchars($metaDescription ?? 'Sri Lanka Air Force (SLAF) official Additive Manufacturing and FDM 3D printing educational platform and technical training portal.') ?>">
     <link rel="canonical" href="<?= Helper::url($currentUri ?? '') ?>">
+    <link rel="icon" type="image/x-icon" href="<?= Helper::asset('assets/img/favicon.ico') ?>?v=20261207">
+    <link rel="shortcut icon" type="image/x-icon" href="<?= Helper::asset('assets/img/favicon.ico') ?>?v=20261207">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,7 +70,7 @@ use App\Core\View;
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="<?= Helper::asset('assets/css/style.css') ?>">
+    <link rel="stylesheet" href="<?= Helper::asset('assets/css/style.css') ?>?v=20261203b">
 
     <!-- Alpine.js CDN -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
@@ -91,7 +93,11 @@ use App\Core\View;
     <!-- Footer -->
     <?php View::partial('partials.footer'); ?>
 
+    <!-- Hidden Google Translate Widget Container -->
+    <div id="google_translate_element" class="hidden" aria-hidden="true"></div>
+
     <!-- Custom JS -->
-    <script src="<?= Helper::asset('assets/js/main.js') ?>"></script>
+    <script src="<?= Helper::asset('assets/js/main.js') ?>?v=20261203b"></script>
+    <script async defer src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>

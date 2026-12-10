@@ -320,12 +320,11 @@ function slicingCalculator() {
         activeSimLayer: 45,
         
         materials: {
-            'PLA': { name: 'PLA (Standard)', type: 'Prototyping Polymer', density: 1.24, cost: 22.0, nozzleTemp: 205, bedTemp: 60 },
+            'PLA': { name: 'PLA (Standard)', type: 'Ender-3 Pro Default Polymer', density: 1.24, cost: 22.0, nozzleTemp: 200, bedTemp: 60 },
+            'PLAPLUS': { name: 'PLA+ (Tough / Pro)', type: 'High-Rigidity Training Parts', density: 1.24, cost: 24.0, nozzleTemp: 210, bedTemp: 60 },
             'PETG': { name: 'PETG (Tough)', type: 'Chemical & Weather Resistant', density: 1.27, cost: 26.0, nozzleTemp: 235, bedTemp: 75 },
-            'ABS': { name: 'ABS / ASA', type: 'High-Temperature Aerospace', density: 1.05, cost: 28.0, nozzleTemp: 245, bedTemp: 100 },
-            'PACF': { name: 'PA12-CF Carbon Nylon', type: 'Defense Structural Grade', density: 1.15, cost: 68.0, nozzleTemp: 280, bedTemp: 100 },
-            'PC': { name: 'Polycarbonate (PC)', type: 'Ballistic & Impact Fixtures', density: 1.20, cost: 45.0, nozzleTemp: 290, bedTemp: 110 },
-            'TPU': { name: 'TPU 95A', type: 'Anti-Vibration Dampers', density: 1.21, cost: 35.0, nozzleTemp: 225, bedTemp: 50 }
+            'ABS': { name: 'ABS (Enclosed)', type: 'High-Temperature Brackets', density: 1.05, cost: 28.0, nozzleTemp: 245, bedTemp: 100 },
+            'TPU': { name: 'TPU 95A (Slow Feed)', type: 'Anti-Vibration Dampers', density: 1.21, cost: 35.0, nozzleTemp: 220, bedTemp: 50 }
         },
 
         get selectedMaterial() {

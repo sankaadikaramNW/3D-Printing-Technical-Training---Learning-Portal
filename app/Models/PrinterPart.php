@@ -5,7 +5,7 @@ use App\Core\Model;
 
 class PrinterPart extends Model
 {
-    protected string $table = 'printer_parts';
+    protected string $table = 'printer_components';
 
     public function getByCategory(): array
     {

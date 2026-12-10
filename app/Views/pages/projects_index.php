@@ -37,8 +37,10 @@ use App\Core\Helper;
             ?>
             <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between interactive-card">
                 <div>
-                    <div class="aspect-16/10 bg-slate-900 relative flex items-center justify-center text-slate-700 text-5xl">
-                        <i class="fas fa-cubes"></i>
+                    <div class="aspect-16/10 bg-slate-900 relative overflow-hidden flex items-center justify-center text-slate-700 text-5xl">
+                        <img src="<?= Helper::asset($proj['image_url'] ?? $proj['featured_image'] ?? 'assets/images/ender3-pro-full.jpg') ?>"
+                             alt="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>"
+                             class="w-full h-full object-cover">
                         <span class="absolute top-4 left-4 px-2.5 py-1 rounded-full bg-slate-950/80 border border-slate-700 text-cyan-400 text-[10px] font-bold">
                             <?= htmlspecialchars($mat, ENT_QUOTES, 'UTF-8') ?>
                         </span>

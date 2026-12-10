@@ -36,12 +36,52 @@ $adminName = $user['full_name'] ?? $user['name'] ?? $user['username'] ?? 'Admini
         <a href="<?= base_url('admin/components/create') ?>" class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-900 text-xs font-bold rounded-xl border border-slate-200 shadow-xs flex items-center gap-2 transition">
             <i class="fas fa-plus text-blue-600"></i> New Hardware Part
         </a>
+        <a href="<?= base_url('admin/gallery/create') ?>" class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-900 text-xs font-bold rounded-xl border border-slate-200 shadow-xs flex items-center gap-2 transition">
+            <i class="fas fa-images text-blue-600"></i> Add Gallery Photo
+        </a>
+        <a href="<?= base_url('admin/team') ?>" class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-900 text-xs font-bold rounded-xl border border-slate-200 shadow-xs flex items-center gap-2 transition">
+            <i class="fas fa-id-badge text-blue-600"></i> Team Photos (4.5&times;4.3)
+        </a>
         <a href="<?= base_url('admin/media') ?>" class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-900 text-xs font-bold rounded-xl border border-slate-200 shadow-xs flex items-center gap-2 transition">
             <i class="fas fa-upload text-blue-600"></i> Media Upload
         </a>
         <a href="<?= base_url('admin/settings/printer-specs') ?>" class="px-4 py-2 bg-white hover:bg-slate-50 text-slate-900 text-xs font-bold rounded-xl border border-slate-200 shadow-xs flex items-center gap-2 transition">
             <i class="fas fa-sliders-h text-blue-600"></i> Edit Machine Specs
         </a>
+    </div>
+
+    <!-- Hero SLAF Crest Logo Video ON/OFF Switch -->
+    <?php $crestOn = !empty($heroCrestEnabled); ?>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl <?= $crestOn ? 'bg-emerald-50 text-emerald-600 border-emerald-200' : 'bg-slate-100 text-slate-500 border-slate-200' ?> border flex items-center justify-center text-xl shrink-0">
+                <i class="fas fa-shield-halved"></i>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h3 class="text-sm font-bold text-slate-900">Home Page SLAF Crest Logo</h3>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider <?= $crestOn ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700' ?>">
+                        <?= $crestOn ? 'ON' : 'OFF' ?>
+                    </span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">
+                    Toggle the SLAF Crest logo displayed on the Home Page Hero section.
+                </p>
+            </div>
+        </div>
+        <form action="<?= base_url('admin/settings/toggle-hero-crest') ?>" method="POST" class="flex items-center gap-3 shrink-0">
+            <?= csrf_field() ?>
+            <input type="hidden" name="enabled" value="<?= $crestOn ? '0' : '1' ?>">
+            <input type="hidden" name="return_to" value="admin">
+            <button type="submit"
+                    aria-label="Toggle SLAF Crest Logo"
+                    class="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl font-bold text-xs transition shadow-xs cursor-pointer <?= $crestOn ? 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200' : 'bg-emerald-600 hover:bg-emerald-700 text-white' ?>">
+                <span class="relative inline-flex h-5 w-9 items-center rounded-full transition <?= $crestOn ? 'bg-emerald-500' : 'bg-slate-400' ?>">
+                    <span class="inline-block h-3.5 w-3.5 transform rounded-full bg-white transition <?= $crestOn ? 'translate-x-4' : 'translate-x-1' ?>"></span>
+                </span>
+                <span><?= $crestOn ? 'Turn OFF Crest Logo' : 'Turn ON Crest Logo' ?></span>
+            </button>
+        </form>
     </div>
 
     <!-- Statistics Cards Grid -->
@@ -87,13 +127,13 @@ $adminName = $user['full_name'] ?? $user['name'] ?? $user['username'] ?? 'Admini
             </div>
         </a>
 
-        <a href="<?= base_url('admin/projects') ?>" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:border-blue-500 hover:shadow-md transition flex flex-col justify-between group">
+        <a href="<?= base_url('admin/gallery') ?>" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:border-blue-500 hover:shadow-md transition flex flex-col justify-between group">
             <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-3 group-hover:scale-110 transition">
-                <i class="fas fa-cube"></i>
+                <i class="fas fa-images"></i>
             </div>
             <div>
-                <div class="text-2xl font-black text-slate-900"><?= (int)($stats['projects'] ?? 0) ?></div>
-                <div class="text-xs text-slate-500 font-medium mt-0.5">Projects</div>
+                <div class="text-2xl font-black text-slate-900"><?= (int)($stats['gallery'] ?? 0) ?></div>
+                <div class="text-xs text-slate-500 font-medium mt-0.5">Gallery Photos</div>
             </div>
         </a>
 

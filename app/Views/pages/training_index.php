@@ -13,7 +13,7 @@ use App\Core\Helper;
                 Training Curriculum Modules
             </h1>
             <p class="text-slate-300 text-sm sm:text-base mt-2">
-                A progressive 8-module engineering training syllabus developed specifically for technical trainees, instructors, and mechanical personnel.
+                A progressive 9-module engineering training syllabus developed for the Creality Ender-3 Pro project—covering coordination, filament research, frame assembly, firmware, electronics, safety, testing, user manual, and web portal hosting.
             </p>
         </div>
     </div>
@@ -32,7 +32,7 @@ use App\Core\Helper;
                 $lessons = (is_array($mod['lessons'] ?? null) ? $mod['lessons'] : []);
                 $desc = (string)($mod['description'] ?? '');
             ?>
-            <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+            <div id="module-<?= $modNumber ?>" class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
                 
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4">
                     <div class="flex items-center space-x-4">

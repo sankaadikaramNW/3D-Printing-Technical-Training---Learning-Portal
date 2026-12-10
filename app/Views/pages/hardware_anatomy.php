@@ -14,14 +14,14 @@ use App\Core\Helper;
                     <i class="fas fa-chevron-right text-[9px] text-slate-400"></i>
                     <span class="text-slate-800">Hardware Subsystem Anatomy</span>
                 </div>
-                <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Interactive Hardware Anatomy & Maintenance Viewer</h1>
+                <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Creality Ender-3 Pro Hardware Anatomy & Maintenance Viewer</h1>
                 <p class="text-slate-600 text-sm mt-1 max-w-3xl">
-                    Engineering component inspection for Hotend, Direct Extruder, Heated Bed, Linear Guides, 32-bit Controller, and SLA Resin Vat with airbase maintenance checklists.
+                    Engineering component inspection for the Creality Ender-3 Pro: MK8 Hotend, Bowden Extruder, Magnetic C-MAG Heated Bed, 40×40 V-Slot Frame &amp; Z-Lead Screw, V4.2.2 32-Bit Board &amp; MeanWell PSU, and NEMA 17 Stepper Motors.
                 </p>
             </div>
             <div class="flex items-center gap-2">
                 <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">
-                    <i class="fas fa-shield-alt mr-1"></i> SLAF Technical Standard
+                    <i class="fas fa-shield-alt mr-1"></i> Creality Ender-3 Pro Spec
                 </span>
             </div>
         </div>
@@ -46,12 +46,16 @@ use App\Core\Helper;
     </div>
 
     <!-- Active Subsystem Deep-Dive Container -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div class="max-w-5xl mx-auto">
         
-        <!-- Left Column: Component Specs & 3D Interactive Diagram (6 cols) -->
-        <div class="lg:col-span-6 space-y-6">
+        <!-- Component Specs & Subsystem Overview -->
+        <div class="space-y-6">
             
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-900 h-64 sm:h-80">
+                    <img :src="activeSubsystem.image" :alt="activeSubsystem.fullName" class="w-full h-full object-cover">
+                </div>
+
                 <div class="flex items-center justify-between">
                     <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-100 uppercase" x-text="activeSubsystem.category"></span>
                     <span class="text-xs font-mono font-bold text-slate-500" x-text="'TECH: ' + activeSubsystem.tech"></span>
@@ -72,7 +76,7 @@ use App\Core\Helper;
                 <!-- Technical Specification Grid -->
                 <div class="space-y-2 pt-2">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">Technical Specifications</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
                         <template x-for="(val, label) in activeSubsystem.specs" :key="label">
                             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
                                 <span class="text-slate-500 block text-[11px]" x-text="label"></span>
@@ -80,55 +84,6 @@ use App\Core\Helper;
                             </div>
                         </template>
                     </div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Right Column: Tropical Airbase Maintenance SOP Checklist (6 cols) -->
-        <div class="lg:col-span-6 space-y-6">
-            
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7 space-y-5">
-                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                        <i class="fas fa-screwdriver-wrench text-blue-600"></i> Maintenance & Inspection SOP
-                    </h3>
-                    <span class="text-xs text-slate-500 font-mono">Airbase Protocol</span>
-                </div>
-
-                <p class="text-xs text-slate-500">
-                    Preventative inspection and calibration tasks required by SLAF technical orders for tropical high-humidity environments.
-                </p>
-
-                <!-- Interactive Checklist Items -->
-                <div class="space-y-3">
-                    <template x-for="(item, idx) in activeSubsystem.maintenance" :key="idx">
-                        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-blue-400 transition cursor-pointer">
-                            <input type="checkbox" class="mt-0.5 rounded text-blue-600 focus:ring-blue-500 w-4 h-4 cursor-pointer">
-                            <span class="text-xs font-medium text-slate-800 leading-relaxed" x-text="item"></span>
-                        </label>
-                    </template>
-                </div>
-
-                <!-- Printable SOP Trigger -->
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <div class="text-[11px] text-slate-500">
-                        <i class="fas fa-check-double text-emerald-600 mr-1"></i> Certified for Base Workshops
-                    </div>
-                    <button @click="window.print()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer">
-                        <i class="fas fa-print"></i>
-                        <span>Print Maintenance Card</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Failure Modes & Quick Diagnostic -->
-            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 space-y-3">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                    <i class="fas fa-triangle-exclamation text-amber-600"></i> Common Tropical Airbase Failure Modes
-                </h4>
-                <div class="space-y-2 text-xs text-slate-700">
-                    <div class="p-3 bg-white rounded-xl border border-slate-200" x-text="activeSubsystem.failureModes"></div>
                 </div>
             </div>
 
@@ -144,136 +99,142 @@ function hardwareViewer() {
         
         subsystems: {
             'hotend': {
-                name: 'Hotend Assembly',
+                name: 'MK8 Hotend',
                 icon: 'fa-fire-flame-curved',
-                fullName: 'All-Metal Titanium Bi-Metal Hotend (300°C+)',
+                image: '<?= Helper::asset('assets/images/components/ender3-hotend.jpg') ?>',
+                fullName: 'Creality Ender-3 Pro MK8 Hotend Assembly (255°C)',
                 category: 'Thermal & Extrusion',
-                tech: 'FDM / FFF',
-                description: 'High-temperature thermal barrier utilizing titanium heatbreak and hardened tool-steel nozzle. Eliminates PTFE tube degradation inside the melt zone for printing engineering polymers.',
-                slafRole: 'Enables printing carbon-fiber nylon (PA-CF) and flame-retardant polycarbonate (PC) for aircraft maintenance brackets and borescope guides.',
+                tech: 'FDM / MK8',
+                description: 'Standard Creality MK8 hotend featuring a finned aluminum heatsink, PTFE-lined throat, 24V 40W ceramic cartridge heater, aluminum heater block with silicone sock, and 0.4mm brass nozzle.',
+                slafRole: 'Delivers consistent melt flow for PLA, PLA+, PETG, and enclosed ABS training fixtures, aircraft ground jigs, and avionics brackets.',
                 specs: {
-                    'Max Temperature': '300°C Continuous / 350°C Peak',
-                    'Nozzle Size': '0.4mm & 0.6mm Hardened Steel',
-                    'Heater Cartridge': '24V 50W Ceramic High-Output',
-                    'Thermistor': 'PT1000 Precision RTD Sensor'
+                    'Max Temperature': '255°C Continuous (PTFE-Lined MK8)',
+                    'Nozzle Size': '0.4mm Brass M6 (0.2–0.8mm Supported)',
+                    'Heater Cartridge': '24V 40W Ceramic Cartridge',
+                    'Thermistor': 'NTC 100K 3950 Glass Bead'
                 },
                 maintenance: [
-                    'Perform cold-pull cleaning procedure every 50 hours of carbon-fiber printing.',
-                    'Inspect ceramic heater wiring for insulation fatigue caused by tropical humidity.',
-                    'Torque nozzle to 2.5 N·m strictly at 285°C to avoid molten plastic leakage.',
-                    'Apply boron-nitride thermal paste on heatbreak cartridge threads.'
+                    'Verify the white PTFE Bowden tube is cut completely square and seated flush against the nozzle.',
+                    'Inspect 4010 axial heatsink fan blades for dust buildup to prevent heat creep jams.',
+                    'Hot-tighten brass nozzle at 230–240°C whenever swapping nozzle diameters.',
+                    'Check silicone sock condition around heater block to preserve PID thermal stability.'
                 ],
-                failureModes: 'Heat creep clogging due to high ambient hangar temperatures or fan degradation; molten polymer leakage from cold-tightened nozzle threads.'
+                failureModes: 'Bowden gap clog caused by PTFE tube backing out of pneumatic coupler; heat creep from failing 4010 heatsink fan.'
             },
             'extruder': {
-                name: 'Direct Extruder',
+                name: 'Bowden Extruder',
                 icon: 'fa-gear',
-                fullName: 'Dual-Drive Geared Direct Extruder & Runout Sensor',
+                image: '<?= Helper::asset('assets/images/components/ender3-extruder.jpg') ?>',
+                fullName: 'MK8 Bowden Extruder & PTFE Feed Tube',
                 category: 'Extrusion Motion',
-                tech: 'FDM / FFF',
-                description: '3:1 gear-reduction direct drive system delivering high torque extrusion with dual nickel-plated hardened steel teeth for zero slippage.',
-                slafRole: 'Guarantees reliable extrusion of flexible TPU vibration dampers and abrasive composite filaments without jamming during multi-hour prints.',
+                tech: 'FDM / Bowden',
+                description: 'Frame-mounted MK8 Bowden extruder driven by a 42-40 NEMA 17 motor with a brass toothed drive gear, spring-loaded idler arm, and 1.75mm PTFE feed tube routed to the carriage.',
+                slafRole: 'Keeps moving X-carriage mass lightweight so the Ender-3 Pro prints cleanly at 50–80 mm/s with minimal ghosting or ringing.',
                 specs: {
-                    'Gear Ratio': '3:1 Mechanical Advantage',
-                    'Drive Teeth': 'Dual Hardened Tool Steel',
-                    'Motor': 'NEMA 14 Lightweight Pancake Stepper',
-                    'Sensor': 'Optical Filament Runout & Tangle Detection'
+                    'Drive Type': 'MK8 Single-Gear Bowden (93 steps/mm)',
+                    'Motor': 'NEMA 17 (42-40 High-Torque)',
+                    'Bowden Tube': 'PTFE 4mm OD / 2mm ID (~420mm)',
+                    'Retraction Target': '5.0 – 6.5 mm @ 45 mm/s'
                 },
                 maintenance: [
-                    'Clean filament debris from drive gear teeth with a brass brush weekly.',
-                    'Calibrate extruder E-steps whenever switching between TPU and PA-CF.',
-                    'Verify idler tension spring is not flattening soft flexible filaments.',
-                    'Inspect optical sensor lens for airbase dust accumulation.'
+                    'Clean brass drive gear teeth with a brass wire brush every 50 print hours.',
+                    'Verify blue retention clips are locked on both pneumatic PC4-M6 and PC4-M10 couplers.',
+                    'Inspect molded extruder arm for hairline cracks (or upgrade to aluminum MK8 arm).',
+                    'Calibrate E-steps (default 93 steps/mm) using the 100mm filament feed test.'
                 ],
-                failureModes: 'Filament grinding caused by excessive retraction speed or clogged nozzle; tension spring loosening causing under-extrusion.'
+                failureModes: 'PTFE tube slippage inside pneumatic coupler causing stringing; worn brass drive gear or cracked tension arm causing under-extrusion.'
             },
             'heatbed': {
-                name: 'Heated Bed Plate',
+                name: 'C-MAG Heated Bed',
                 icon: 'fa-layer-group',
-                fullName: 'Magnetic Spring-Steel Textured PEI Build Surface',
+                image: '<?= Helper::asset('assets/images/components/ender3-heatbed.jpg') ?>',
+                fullName: '235×235mm Magnetic C-MAG Plate & 24V Heated Bed',
                 category: 'Thermal & Structural',
-                tech: 'FDM / FFF',
-                description: 'Double-sided spring steel plate with textured PEI coating on 24V cast aluminum plate insulated with thermal ceramic batting.',
-                slafRole: 'Prevents first-layer warping on large DGCE airfield contour models and high-stress DGGE mechanical fixtures.',
+                tech: 'FDM / 24V Bed',
+                description: 'Removable flexible magnetic C-MAG textured build surface mounted over a 235×235mm (220×220mm printable) 24V aluminum PCB heated bed supported by 4 manual leveling wheels.',
+                slafRole: 'Allows rapid, tool-free part release by flexing the magnetic sheet after printing DGCE site models or DGGE workshop brackets.',
                 specs: {
-                    'Max Bed Temp': '115°C Uniform Distribution',
-                    'Leveling': '25-Point Auto Mesh Tramming',
-                    'Power': '24V 300W with Thermal Fuse',
-                    'Adhesion Surface': 'Double-Sided Powder-Coated PEI'
+                    'Printable Area': '220 × 220 mm (235 × 235 mm Plate)',
+                    'Max Bed Temp': '110°C (60°C PLA / 75°C PETG)',
+                    'Power Rating': '24V DC / 220W Aluminum PCB',
+                    'Leveling': '4-Point Manual Rotary Knobs + Springs'
                 },
                 maintenance: [
-                    'Degrease with 99% Isopropyl Alcohol (IPA) before every print session.',
-                    'Wash with dish soap and warm water if finger oil contamination occurs.',
-                    'Verify Z-offset calibration standard deviation is below 0.005mm.',
-                    'Inspect silicon heater ground wire continuity and thermal cutoff.'
+                    'Clean magnetic C-MAG surface with 99% Isopropyl Alcohol (IPA) before printing.',
+                    'Perform 4-corner paper friction leveling at 60°C bed temperature.',
+                    'Verify C-MAG temperature stays ≤80°C to preserve magnetic base strength (use glass/PEI for 100°C ABS).',
+                    'Check Y-carriage eccentric nuts and leveling spring compression tension.'
                 ],
-                failureModes: 'Edge lifting and warping due to oily PEI surface; thermal gradient fluctuations in air-conditioned or windy hangar zones.'
+                failureModes: 'First-layer corner lifting from skin oils or uncalibrated bed corners; magnetic sheet demagnetization if heated repeatedly above 85°C.'
             },
             'motion': {
-                name: 'Linear Rails',
+                name: '40×40 Frame & Z-Axis',
                 icon: 'fa-arrows-up-down-left-right',
-                fullName: 'Precision Stainless Steel Linear Guide Rails & Dual Z',
+                image: '<?= Helper::asset('assets/images/components/ender3-frame-z.jpg') ?>',
+                fullName: '40×40 Y-Axis V-Slot Extrusion, POM V-Wheels & T8 Z-Screw',
                 category: 'Mechanical Motion',
-                tech: 'FDM / FFF',
-                description: 'MGN12H stainless steel guide rails on X and Y axes paired with dual synchronized Z-axis leadscrews and 0.9° high-resolution stepper motors.',
-                slafRole: 'Maintains strict ±0.08mm dimensional accuracy for tight-tolerance aerospace brackets, avionics enclosures, and interlocking assemblies.',
+                tech: 'Cartesian XZ/Y',
+                description: 'Signature Ender-3 Pro upgrade featuring a rigid 40×40 V-slot Y-axis extrusion (doubling stability over 20×40), POM V-slot roller wheels with eccentric nuts, GT2 belts, and a T8×8 Z lead screw.',
+                slafRole: 'Eliminates Y-bed wobble during long multi-hour aerospace prototype prints while keeping maintenance simple for trainees.',
                 specs: {
-                    'Guide Rails': 'MGN12H Stainless Steel',
-                    'Step Angle': '0.9° (400 steps per revolution)',
-                    'Positional Accuracy': 'X/Y: 0.0125 mm, Z: 0.0025 mm',
-                    'Timing Belts': 'Gates GT2 6mm Fiberglass-reinforced'
+                    'Y-Axis Profile': '40 × 40 mm V-Slot Aluminum Extrusion',
+                    'Z-Axis Lead Screw': 'Single T8 × 8 (2mm Pitch / 8mm Lead)',
+                    'Rollers': 'Delrin/POM V-Wheels + Eccentric Nuts',
+                    'Timing Belts': 'GT2 6mm Open-Loop Fiberglass Belts'
                 },
                 maintenance: [
-                    'Wipe rails with lint-free cloth and apply synthetic machine oil weekly.',
-                    'Measure timing belt resonance frequency (Target: 110-120 Hz).',
-                    'Inspect Z-axis anti-backlash brass nuts and leadscrew lubrication.',
-                    'Check stepper motor operating temperatures under continuous load (< 65°C).'
+                    'Adjust X, Y, and Z eccentric nuts so V-wheels turn smoothly without carriage play.',
+                    'Check GT2 belt tension on X and Y axes (taut without over-straining stepper bearings).',
+                    'Clean T8 Z-axis lead screw and apply light PTFE dry lubricant monthly.',
+                    'Keep Z-axis brass nut screws slightly loose (~1/4 turn) to prevent Z-binding.'
                 ],
-                failureModes: 'Layer shifting from loose belt tension or debris in linear rail ball bearings; Z-banding from unlubricated leadscrew.'
+                failureModes: 'Layer shifting from loose X/Y GT2 belts; bed wobble from loose Y-carriage eccentric nuts; Z-banding from misaligned Z-motor coupler.'
             },
             'board': {
-                name: '32-Bit Controller',
+                name: 'V4.2.2 Board & PSU',
                 icon: 'fa-microchip',
-                fullName: '32-Bit ARM Cortex-M4 Board & TMC2209 Drivers',
-                category: 'Electronics & Firmware',
-                tech: 'FDM & Electronics',
-                description: 'High-speed 180MHz computing architecture running customized SLAF defense firmware with hardware thermal runaway and sensorless homing.',
-                slafRole: 'Executes Input Shaping and Linear Advance algorithms locally in an air-gapped intranet environment with zero cloud connectivity.',
+                image: '<?= Helper::asset('assets/images/components/ender3-mainboard.jpg') ?>',
+                fullName: 'Creality V4.2.2 32-Bit Mainboard & MeanWell LRS-350-24 PSU',
+                category: 'Electronics & Power',
+                tech: '32-Bit + 350W',
+                description: 'STM32F103RET6 32-bit mainboard running Marlin 2.0/2.1 with Thermal Runaway Protection, paired with the Ender-3 Pro UL-certified MeanWell LRS-350-24 (24V / 350W) power supply and 12864 LCD.',
+                slafRole: 'Provides fast, safe heat-up times, silent/smooth motion planning, and reliable air-gapped MicroSD / USB operation in workshop environments.',
                 specs: {
-                    'Processor': 'STM32F446 32-bit ARM Cortex-M4 @ 180MHz',
-                    'Stepper Drivers': 'TMC2209 Silent UART with StealthChop',
-                    'Input Voltage': '24V DC MeanWell Industrial PSU',
-                    'Intranet Interface': 'Air-gapped Local Ethernet / SD Card'
+                    'Mainboard MCU': 'STM32F103RET6 32-Bit ARM Cortex-M3',
+                    'Power Supply': 'MeanWell LRS-350-24 (24V DC / 350W)',
+                    'Display Interface': '12864 Monochrome LCD + Rotary Knob',
+                    'Safety Feature': 'Marlin Thermal Runaway + Resume Print'
                 },
                 maintenance: [
-                    'Clean electronics cooling fan dust filters monthly.',
-                    'Check terminal block screws on high-current bed MOSFET connections.',
-                    'Verify firmware cryptographic checksum to prevent tampering.',
-                    'Verify chassis ground connection to mains earth terminal.'
+                    'Inspect 115V/230V AC voltage selector switch on MeanWell PSU before powering on.',
+                    'Clean mainboard cooling fan and PSU ventilation grill monthly.',
+                    'Check green screw terminals for tight mechanical clamping on bed and heater wires.',
+                    'Verify firmware Thermal Runaway Protection is active and SD card contacts are clean.'
                 ],
-                failureModes: 'Thermal throttling of stepper drivers from clogged fan filters; loose screw terminals causing MOSFET overheating.'
+                failureModes: 'Overheated screw terminals if wire ferrules loosen; PSU over-temperature shutdown if ventilation vents are blocked.'
             },
-            'resinvat': {
-                name: 'SLA Resin Vat',
-                icon: 'fa-sun',
-                fullName: '12K Monochromatic LCD & UV Matrix Light Engine',
-                category: 'Stereolithography',
-                tech: 'SLA / MSLA',
-                description: '405nm parallel UV Matrix paired with a 12K monochrome masking LCD and release-film resin tank for microscopic layer curing.',
-                slafRole: 'Fabricates micro-connectors, radar telemetry housings, and optical sensor mounts for IT & Avionics technicians.',
+            'stepper': {
+                name: 'NEMA 17 Steppers',
+                icon: 'fa-bolt',
+                image: '<?= Helper::asset('assets/images/components/ender3-stepper.jpg') ?>',
+                fullName: 'NEMA 17 Stepper Motors (42-34 / 42-40) & Endstops',
+                category: 'Actuators & Sensors',
+                tech: '1.8° Stepper',
+                description: 'Four precision 1.8° (200 steps/rev) NEMA 17 bipolar stepper motors driving X, Y, Z axes (42-34) and the MK8 extruder (42-40), paired with mechanical microswitch endstops.',
+                slafRole: 'Provides repeatable open-loop positional accuracy (±0.10mm) and reliable G28 auto-homing across all trainee print jobs.',
                 specs: {
-                    'UV Wavelength': '405nm Uniform Matrix Array',
-                    'XY Resolution': '18 x 18 Microns (12K Mono)',
-                    'Layer Height': '0.01 – 0.10 mm (10-100 Microns)',
-                    'Tank Frame': 'CNC Anodized Aluminum with FEP Release Film'
+                    'Step Angle': '1.8° (200 Full Steps / Revolution)',
+                    'Axis Motors': '3× NEMA 17 42-34 (X, Y, Z)',
+                    'Extruder Motor': '1× NEMA 17 42-40 High-Torque',
+                    'Homing Sensors': '3× Mechanical Microswitch Endstops'
                 },
                 maintenance: [
-                    'Inspect FEP film for clouding or punctures before pouring resin.',
-                    'Filter vat resin through 190-micron mesh after any failed print.',
-                    'Clean optical LCD screen with lens cleaner and microfiber wipe.',
-                    'Store photopolymer resin in UV-blocked bottles away from ambient base light.'
+                    'Inspect JST 4-pin stepper motor connectors at both motor and V4.2.2 board ends.',
+                    'Verify GT2 pulley set screws on X and Y motor shafts are tight against the D-flat.',
+                    'Check motor casing temperature during extended prints (should stay below 65°C).',
+                    'Test X, Y, and Z endstop microswitch clicks before running G28 auto-home.'
                 ],
-                failureModes: 'FEP film puncture leaking resin onto LCD screen; cured resin particles puncturing film during bed descent.'
+                failureModes: 'Skipped steps or noisy homing from loose endstop switch levers; Y/X layer shifts from loose pulley grub screws.'
             }
         },
 

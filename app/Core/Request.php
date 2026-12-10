@@ -67,7 +67,7 @@ class Request
 
         $decodedUri = rawurldecode($uri);
 
-        // 1. Try stripping based on SCRIPT_NAME / PHP_SELF
+        // 1. Try stripping based on SCRIPT_NAME / PHP_SELF (case-insensitive for Windows XAMPP)
         $scriptName = $this->server['SCRIPT_NAME'] ?? $this->server['PHP_SELF'] ?? '';
         if (!empty($scriptName)) {
             $baseDir = dirname($scriptName);
@@ -75,9 +75,9 @@ class Request
                 $baseDir = str_replace('\\', '/', $baseDir);
                 $decodedBase = rawurldecode($baseDir);
 
-                if (strpos($decodedUri, $decodedBase) === 0) {
+                if (stripos($decodedUri, $decodedBase) === 0 && (strlen($decodedUri) === strlen($decodedBase) || $decodedUri[strlen($decodedBase)] === '/')) {
                     $decodedUri = substr($decodedUri, strlen($decodedBase));
-                } elseif (strpos($uri, $baseDir) === 0) {
+                } elseif (stripos($uri, $baseDir) === 0 && (strlen($uri) === strlen($baseDir) || $uri[strlen($baseDir)] === '/')) {
                     $decodedUri = rawurldecode(substr($uri, strlen($baseDir)));
                 }
             }
@@ -87,11 +87,19 @@ class Request
         if (!empty($_ENV['APP_URL'])) {
             $appPath = parse_url($_ENV['APP_URL'], PHP_URL_PATH);
             if (!empty($appPath) && $appPath !== '/') {
-                $appPath = str_replace('\\', '/', $appPath);
+                $appPath = rtrim(str_replace('\\', '/', $appPath), '/');
                 $decodedAppPath = rawurldecode($appPath);
-                if (strpos($decodedUri, $decodedAppPath) === 0) {
+                if (stripos($decodedUri, $decodedAppPath) === 0 && (strlen($decodedUri) === strlen($decodedAppPath) || $decodedUri[strlen($decodedAppPath)] === '/')) {
                     $decodedUri = substr($decodedUri, strlen($decodedAppPath));
                 }
+            }
+        }
+
+        // 3. Strip leading /index.php if accessed directly (e.g. /Printer/index.php)
+        if (stripos($decodedUri, '/index.php') === 0) {
+            $rest = substr($decodedUri, strlen('/index.php'));
+            if ($rest === '' || $rest[0] === '/') {
+                $decodedUri = $rest;
             }
         }
 

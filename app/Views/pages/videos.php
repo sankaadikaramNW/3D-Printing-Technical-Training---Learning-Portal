@@ -40,8 +40,12 @@ use App\Core\Helper;
             <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between interactive-card">
                 <div>
                     <!-- Video Thumbnail with Play Button -->
-                    <div class="aspect-16/9 bg-slate-950 relative overflow-hidden group cursor-pointer"
+                    <div class="aspect-video bg-slate-950 relative overflow-hidden group cursor-pointer"
                          @click="activeVideoUrl = '<?= addslashes((string)$embedUrl) ?>'; activeVideoTitle = '<?= addslashes((string)$title) ?>'; videoModal = true">
+                        <?php $thumb = !empty($v['thumbnail_url']) ? Helper::asset((string)$v['thumbnail_url']) : ($ytId ? "https://img.youtube.com/vi/$ytId/hqdefault.jpg" : Helper::asset('assets/images/ender3-pro-full.jpg')); ?>
+                        <img src="<?= htmlspecialchars($thumb, ENT_QUOTES, 'UTF-8') ?>"
+                             alt="<?= htmlspecialchars((string)$title, ENT_QUOTES, 'UTF-8') ?>"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                         
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent z-10"></div>
                         
@@ -95,18 +99,18 @@ use App\Core\Helper;
          style="display: none;">
         
         <div @click.away="videoModal = false; activeVideoUrl = ''" 
-             class="relative max-w-4xl w-full bg-slate-900 rounded-3xl border border-slate-700 shadow-2xl overflow-hidden">
+             class="relative max-w-6xl w-full bg-slate-900 rounded-3xl border border-slate-700 shadow-2xl overflow-hidden">
             
-            <div class="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-900">
-                <h4 class="text-sm font-bold text-white truncate" x-text="activeVideoTitle"></h4>
-                <button @click="videoModal = false; activeVideoUrl = ''" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center text-xs">
+            <div class="px-6 py-4 border-b border-slate-800 flex justify-between items-center bg-slate-900">
+                <h4 class="text-base font-bold text-white truncate" x-text="activeVideoTitle"></h4>
+                <button @click="videoModal = false; activeVideoUrl = ''" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center text-sm">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
 
-            <div class="aspect-16/9 bg-black w-full">
+            <div class="relative aspect-video w-full bg-black max-h-[82vh]" style="aspect-ratio: 16 / 9;">
                 <template x-if="videoModal && activeVideoUrl">
-                    <iframe :src="activeVideoUrl" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe :src="activeVideoUrl" class="absolute inset-0 w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </template>
             </div>
 

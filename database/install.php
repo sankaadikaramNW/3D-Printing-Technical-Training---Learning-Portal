@@ -70,7 +70,7 @@ try {
     executeSqlFile($pdo, __DIR__ . '/seed.sql', 'Seed Dataset');
 
     echo "\n[3/3] Installation Complete! Portal is ready.\n";
-    echo "Default Admin: admin / admin123\n";
+    echo "Default Admin: admin / admin@123\n";
     echo "========================================================\n";
 
 } catch (PDOException $e) {

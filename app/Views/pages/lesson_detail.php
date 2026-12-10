@@ -4,7 +4,7 @@ use App\Core\Helper;
 
 <!-- Header Hero -->
 <section class="py-16 bg-slate-900 text-white relative dark-tech-grid-pattern border-b border-slate-800">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="space-y-3">
             <div class="flex items-center space-x-2 text-xs">
                 <a href="<?= Helper::url('training') ?>" class="text-cyan-400 hover:underline">
@@ -29,7 +29,7 @@ use App\Core\Helper;
 
 <!-- Lesson Body -->
 <section class="py-16 bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Summary Box -->
         <?php if (!empty($lesson['summary'])): ?>
@@ -40,8 +40,14 @@ use App\Core\Helper;
         <?php endif; ?>
 
         <!-- Rich Content -->
-        <div class="article-content prose prose-slate max-w-none mb-12">
-            <?= $lesson['content'] ?? '<p>No lesson content available.</p>' ?>
+        <?php
+        $lessonHtml = (string)($lesson['content'] ?? '<p>No lesson content available.</p>');
+        $assetPrefix = rtrim(Helper::baseUrl('assets'), '/') . '/';
+        $lessonHtml = str_replace(['src="assets/', 'href="assets/'], ['src="' . $assetPrefix, 'href="' . $assetPrefix], $lessonHtml);
+        $isCustomBlocks = (strpos($lessonHtml, 'not-prose') !== false);
+        ?>
+        <div class="<?= $isCustomBlocks ? 'mb-12' : 'article-content prose prose-slate max-w-none mb-12' ?>">
+            <?= $lessonHtml ?>
         </div>
 
         <!-- Next / Prev Lesson Navigation -->

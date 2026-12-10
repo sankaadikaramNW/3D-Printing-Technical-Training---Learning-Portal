@@ -105,3 +105,137 @@ window.closeLightbox = function() {
     const modal = document.getElementById('lightbox-modal');
     if (modal) modal.classList.add('hidden');
 };
+
+// =========================================================
+// Language Switcher (English <-> Sinhala)
+// =========================================================
+function getCookie(name) {
+    const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+    return match ? decodeURIComponent(match[2]) : null;
+}
+
+function setLanguageCookies(lang) {
+    const value = lang === 'si' ? '/en/si' : '/en/en';
+    document.cookie = `googtrans=${value}; path=/; SameSite=Lax`;
+    if (window.location.hostname) {
+        document.cookie = `googtrans=${value}; path=/; domain=${window.location.hostname}; SameSite=Lax`;
+    }
+}
+
+function clearGoogTransCookies() {
+    document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+    if (window.location.hostname) {
+        document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${window.location.hostname};`;
+    }
+}
+
+function getCurrentLanguage() {
+    const cookie = getCookie('googtrans');
+    if (cookie && cookie.endsWith('/si')) return 'si';
+    try {
+        return localStorage.getItem('slaf_lang') || 'en';
+    } catch (e) {
+        return 'en';
+    }
+}
+
+// Lightweight fallback labels when Google Translate CDN is unavailable (air-gapped mode)
+const NAV_SI_FALLBACK = {
+    'Home': 'මුල් පිටුව',
+    'Introduction': 'හැඳින්වීම',
+    'ENDER 3 PRO': 'ENDER 3 PRO',
+    'Interactive Apps': 'අන්තර්ක්‍රියාකාරී යෙදුම්',
+    'Training': 'පුහුණුව',
+    'Materials': 'ද්‍රව්‍ය',
+    'Video Hub': 'වීඩියෝ',
+    'Gallery': 'ගැලරිය',
+    'Troubleshooting': 'දෝෂ නිරාකරණය',
+    'Why Learn': 'ඉගෙන ගන්නේ ඇයි',
+    'Instructor Admin Login': 'පරිපාලක පිවිසුම'
+};
+
+function applyOfflineNavFallback(lang) {
+    const links = document.querySelectorAll('header nav > a, header nav > div > button > span, header a[href*="admin/login"] > span');
+    links.forEach(el => {
+        if (!el.dataset.origText) {
+            el.dataset.origText = el.textContent.trim();
+        }
+        const orig = el.dataset.origText;
+        if (lang === 'si' && NAV_SI_FALLBACK[orig]) {
+            el.textContent = NAV_SI_FALLBACK[orig];
+        } else if (lang === 'en' && orig) {
+            el.textContent = orig;
+        }
+    });
+}
+
+function triggerGoogleTranslate(lang) {
+    const combo = document.querySelector('.goog-te-combo');
+    if (!combo) return false;
+    combo.value = lang;
+    combo.dispatchEvent(new Event('change'));
+    return true;
+}
+
+window.googleTranslateElementInit = function() {
+    if (!window.google || !window.google.translate) return;
+    new window.google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,si',
+        autoDisplay: false
+    }, 'google_translate_element');
+
+    const saved = getCurrentLanguage();
+    if (saved === 'si') {
+        setTimeout(() => triggerGoogleTranslate('si'), 300);
+    }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    const selects = document.querySelectorAll('[data-lang-select]');
+    const currentLang = getCurrentLanguage();
+
+    if (currentLang === 'si') {
+        setLanguageCookies('si');
+    }
+
+    selects.forEach(sel => {
+        sel.value = currentLang;
+        sel.addEventListener('change', (e) => {
+            const targetLang = e.target.value === 'si' ? 'si' : 'en';
+            try {
+                localStorage.setItem('slaf_lang', targetLang);
+            } catch (err) {}
+
+            selects.forEach(other => {
+                other.value = targetLang;
+            });
+
+            if (targetLang === 'si') {
+                setLanguageCookies('si');
+                const translated = triggerGoogleTranslate('si');
+                if (!translated) {
+                    applyOfflineNavFallback('si');
+                }
+            } else {
+                clearGoogTransCookies();
+                setLanguageCookies('en');
+                if (document.querySelector('.goog-te-combo')) {
+                    clearGoogTransCookies();
+                    window.location.reload();
+                } else {
+                    applyOfflineNavFallback('en');
+                }
+            }
+        });
+    });
+
+    // If saved is 'si' and Google Translate did not load within 1.8s (offline/air-gapped), apply nav fallback
+    if (currentLang === 'si') {
+        setTimeout(() => {
+            if (!document.querySelector('.goog-te-combo')) {
+                applyOfflineNavFallback('si');
+            }
+        }, 1800);
+    }
+});

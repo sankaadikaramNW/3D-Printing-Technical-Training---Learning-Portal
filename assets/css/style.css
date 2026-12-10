@@ -28,7 +28,6 @@ body {
 
 h1, h2, h3, h4, h5, h6, .font-heading {
     font-family: var(--font-heading);
-    color: var(--color-text-main);
 }
 
 .font-mono {
@@ -242,4 +241,17 @@ input:focus, textarea:focus, select:focus {
 
 .article-content tr:nth-child(even) {
     background: #F8FAFC;
+}
+
+/* Hide Google Translate floating top bar and tooltip */
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+    display: none !important;
+}
+
+body {
+    top: 0 !important;
 }

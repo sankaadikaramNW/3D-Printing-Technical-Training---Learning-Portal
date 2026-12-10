@@ -10,6 +10,49 @@ use App\Models\ProjectDevelopmentStage;
 
 class PageController extends Controller
 {
+    public function projectTeam(): void
+    {
+        $teamMembers = \App\Models\ProjectTeam::getMembersWithPhotos();
+
+        $this->render('pages.project_team', [
+            'pageTitle' => 'ENDER 3 3D PRINTER PROJECT TEAM - Technical Training Portal',
+            'metaDescription' => 'Creality Ender-3 Pro 3D Printer Project Team, leadership, and engineering support roles.',
+            'teamMembers' => $teamMembers
+        ]);
+    }
+
+    public function projectReport(): void
+    {
+        $specModel = new PrinterSpecification();
+        $groupedSpecs = $specModel->getGroupedByCategory();
+
+        $this->render('pages.project_report', [
+            'pageTitle' => 'PROJECT REPORT - Creality Ender-3 Pro Training Module',
+            'metaDescription' => 'Comprehensive engineering project report covering objectives, Ender-3 Pro hardware architecture, calibration, and educational outcomes.',
+            'groupedSpecs' => $groupedSpecs
+        ]);
+    }
+
+    public function projectImplementationPlan(): void
+    {
+        $stageModel = new ProjectDevelopmentStage();
+        $stages = $stageModel->all('stage_number ASC');
+
+        $this->render('pages.project_implementation_plan', [
+            'pageTitle' => 'Project Implementation Plan - Practical Training Rollout',
+            'metaDescription' => 'Project planning and implementation for practical training on the Creality Ender-3 Pro FDM 3D printer.',
+            'stages' => $stages
+        ]);
+    }
+
+    public function competencyProjectRole(): void
+    {
+        $this->render('pages.competency_project_role', [
+            'pageTitle' => 'Competency Part of the Project Role - Capability & Workflow',
+            'metaDescription' => 'Capability & workflow competencies across CAD modeling, Cura slicing, Ender-3 Pro operation, and quality inspection.'
+        ]);
+    }
+
     public function aboutProject(): void
     {
         $specModel = new PrinterSpecification();

@@ -16,8 +16,8 @@ if (!function_exists('adminNavActive')) {
     <!-- Brand -->
     <div class="h-20 flex items-center px-6 border-b border-slate-800 bg-slate-900/60">
         <a href="<?= Helper::url('admin') ?>" class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-cyan-500 flex items-center justify-center text-white shadow-md">
-                <i class="fas fa-cube text-lg"></i>
+            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center p-1 shadow-md shrink-0 overflow-hidden">
+                <img src="<?= Helper::asset('assets/img/ender-logo.png') ?>" alt="Ender 3 Pro Logo" class="w-full h-full object-contain">
             </div>
             <div>
                 <div class="text-xs font-bold uppercase tracking-wider text-cyan-400">Admin CMS</div>
@@ -95,6 +95,10 @@ if (!function_exists('adminNavActive')) {
                 <a href="<?= Helper::url('admin/gallery') ?>" class="flex items-center space-x-3 px-3 py-2 rounded-xl text-sm transition-all <?= adminNavActive('/admin/gallery', $uri) ?>">
                     <i class="fas fa-images w-5 text-center"></i>
                     <span>Photo Gallery</span>
+                </a>
+                <a href="<?= Helper::url('admin/team') ?>" class="flex items-center space-x-3 px-3 py-2 rounded-xl text-sm transition-all <?= adminNavActive('/admin/team', $uri) ?>">
+                    <i class="fas fa-id-badge w-5 text-center"></i>
+                    <span>Team Photos</span>
                 </a>
                 <a href="<?= Helper::url('admin/media') ?>" class="flex items-center space-x-3 px-3 py-2 rounded-xl text-sm transition-all <?= adminNavActive('/admin/media', $uri) ?>">
                     <i class="fas fa-folder-open w-5 text-center"></i>

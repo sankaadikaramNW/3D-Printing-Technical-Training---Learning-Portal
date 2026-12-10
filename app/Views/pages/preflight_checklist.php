@@ -241,33 +241,33 @@ function preflightChecklist() {
         dirCode: 'DGGE',
 
         phase1: [
-            { title: 'Nozzle Cleanliness & Bore Inspection', desc: 'Ensure exterior nozzle is free of charred plastic residue and orifice is clear.', done: false },
-            { title: 'Belt Tension & Linear Guide Freedom', desc: 'X/Y belts properly tensioned (110Hz resonance) with smooth carriage motion.', done: false },
-            { title: 'Wiring & Thermal Cartridge Security', desc: 'Confirm heater and thermistor wire insulation are intact and secured in drag chain.', done: false }
+            { title: 'MK8 Nozzle Cleanliness & Bore Inspection', desc: 'Ensure exterior 0.4mm brass nozzle is free of charred plastic residue and orifice is clear.', done: false },
+            { title: 'GT2 Belt Tension & POM V-Wheel Eccentric Check', desc: 'X/Y belts taut with smooth carriage travel and zero Y-bed wobble on the 40×40 extrusion.', done: false },
+            { title: 'XT60, Heater & MeanWell PSU Check', desc: 'Confirm MeanWell 24V PSU voltage switch (230V), XT60 bed plug, and hotend cables are secure.', done: false }
         ],
 
         phase2: [
-            { title: 'PEI Build Surface Degreasing (99% IPA)', desc: 'Wipe spring steel sheet with 99% Isopropyl Alcohol to remove skin oils.', done: false },
-            { title: '25-Point Automated Mesh Bed Leveling', desc: 'Execute mesh probe routine and verify bed deviation stays under 0.005mm.', done: false },
-            { title: 'Z-Offset Feeler Gauge Verification', desc: 'Verify zero clearance with 0.10mm brass feeler gauge without dragging.', done: false }
+            { title: 'Magnetic C-MAG Build Plate Degreasing (99% IPA)', desc: 'Wipe removable C-MAG flexible surface with 99% Isopropyl Alcohol to remove skin oils.', done: false },
+            { title: '4-Corner Manual Bed Leveling (60°C Preheated)', desc: 'Adjust all 4 rotary leveling wheels over yellow springs using standard 80gsm paper friction test.', done: false },
+            { title: 'Z-Endstop & First-Layer Z-Offset Check', desc: 'Verify G28 home clearance across bed center and corners without nozzle scraping C-MAG.', done: false }
         ],
 
         phase3: [
-            { title: 'Filament Moisture Conditioning Check', desc: 'Verify polymer spool was dried in dehydrator at recommended temp (PA-CF: 80°C / 8h).', done: false },
-            { title: 'Drybox Relative Humidity < 15% RH', desc: 'Inspect feed enclosure hygrometer to prevent tropical humidity absorption.', done: false },
-            { title: 'PTFE Guide Tube Secure Seating', desc: 'Ensure bowden/reverse-bowden couplers are locked with blue retention clips.', done: false }
+            { title: 'Filament Moisture Conditioning Check', desc: 'Verify 1.75mm PLA/PETG/ABS spool is dry and snaps cleanly without steam bubbling (dry PETG at 65°C).', done: false },
+            { title: 'Spool Holder Free Rotation Check', desc: 'Inspect top-mounted spool arm to ensure filament feeds smoothly into MK8 extruder without tangles.', done: false },
+            { title: 'PTFE Bowden Tube & Coupler Clips', desc: 'Ensure white PTFE tube is seated flush in PC4-M6/M10 couplers and blue retention clips are locked.', done: false }
         ],
 
         phase4: [
-            { title: 'Purge Line & Extrusion Bead Uniformity', desc: 'Inspect perimeter prime line for consistent width and zero stuttering.', done: false },
-            { title: 'First Layer Squish & Adhesion Gate', desc: 'Confirm layer lines fuse seamlessly without gaps or nozzle gouging.', done: false },
-            { title: 'Chamber Thermal Stabilization', desc: 'Close enclosure doors for ABS/PA-CF prints to prevent draft-induced layer delamination.', done: false }
+            { title: 'Purge Line & Extrusion Bead Uniformity', desc: 'Inspect left-edge Ender-3 Pro purge line for consistent width and zero extruder clicking.', done: false },
+            { title: 'First Layer Squish & Adhesion Gate', desc: 'Confirm skirt and first layer lines fuse seamlessly without gaps or nozzle gouging.', done: false },
+            { title: 'Draft Shield / Enclosure Check (PETG/ABS)', desc: 'Verify printer is shielded from A/C drafts and C-MAG bed stays ≤80°C (use glass/PEI for 100°C ABS).', done: false }
         ],
 
         phase5: [
-            { title: 'Cool Down Below 35°C Before Removal', desc: 'Allow magnetic bed to self-release part naturally without mechanical force.', done: false },
+            { title: 'Cool Down Below 35°C Before Removal', desc: 'Allow magnetic C-MAG build plate to cool naturally before flexing to release the part.', done: false },
             { title: 'Dimensional Caliper Verification (±0.10mm)', desc: 'Measure critical datum features against CAD drawing tolerances.', done: false },
-            { title: 'Post-Cure / Annealing Execution', desc: 'Execute oven annealing cycle for structural nylon or UV wash-cure for SLA resin.', done: false }
+            { title: 'Support Removal & Post-Processing', desc: 'Cleanly remove brims and Cura tree supports and log print settings in workshop register.', done: false }
         ],
 
         get allItems() {

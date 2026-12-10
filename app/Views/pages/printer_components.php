@@ -54,6 +54,13 @@ use App\Core\Helper;
                     <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm flex flex-col justify-between interactive-card">
                         
                         <div class="space-y-4">
+                            <?php if (!empty($comp['image_url'])): ?>
+                            <div class="aspect-16/9 rounded-2xl overflow-hidden bg-slate-900 border border-slate-200">
+                                <img src="<?= Helper::asset($comp['image_url']) ?>"
+                                     alt="<?= htmlspecialchars($comp['name'] ?? 'Ender-3 Pro Component') ?>"
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <?php endif; ?>
                             <div class="flex items-start justify-between gap-4">
                                 <div>
                                      <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100">

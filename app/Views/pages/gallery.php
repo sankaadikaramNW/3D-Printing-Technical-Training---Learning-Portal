@@ -46,8 +46,10 @@ use App\Core\Helper;
                  class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden group cursor-pointer interactive-card"
                  onclick="window.openLightbox('<?= Helper::asset($img['image_url'] ?? $img['image_path'] ?? '') ?>', '<?= addslashes($img['title'] ?? '') ?>', '<?= addslashes($img['description'] ?? $img['caption'] ?? '') ?>')">
                 
-                <div class="aspect-4/3 bg-slate-900 relative overflow-hidden flex items-center justify-center text-slate-700 text-5xl">
-                    <i class="fas fa-camera"></i>
+                <div class="aspect-[4/3] bg-slate-950 relative overflow-hidden flex items-center justify-center text-slate-700 text-5xl" style="aspect-ratio: 4 / 3;">
+                    <img src="<?= Helper::asset($img['image_url'] ?? $img['image_path'] ?? 'assets/images/ender3-pro-full.jpg') ?>"
+                         alt="<?= htmlspecialchars($img['title'] ?? 'Ender-3 Pro Gallery Photo') ?>"
+                         class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
                     
                     <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white z-20">
                         <div class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-lg shadow-xl scale-75 group-hover:scale-100 transition-transform">

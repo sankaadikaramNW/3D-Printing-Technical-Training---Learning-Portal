@@ -11,6 +11,8 @@ $currentUser = Auth::user();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle ?? 'SLAF Instructor & Admin CMS') ?></title>
+    <link rel="icon" type="image/x-icon" href="<?= Helper::asset('assets/img/favicon.ico') ?>?v=20261207">
+    <link rel="shortcut icon" type="image/x-icon" href="<?= Helper::asset('assets/img/favicon.ico') ?>?v=20261207">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

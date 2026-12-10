@@ -40,6 +40,14 @@ use App\Core\Helper;
 <section class="py-16 bg-white">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
+        <?php if (!empty($article['featured_image'])): ?>
+        <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-md mb-8 bg-slate-900">
+            <img src="<?= Helper::asset((string)$article['featured_image']) ?>"
+                 alt="<?= htmlspecialchars((string)($article['title'] ?? 'Article Image'), ENT_QUOTES, 'UTF-8') ?>"
+                 class="w-full h-72 sm:h-96 object-cover">
+        </div>
+        <?php endif; ?>
+
         <!-- Summary Box -->
         <?php if (!empty($article['summary'])): ?>
         <div class="p-6 rounded-3xl bg-blue-50/50 border border-blue-200 text-slate-800 text-sm italic mb-10 leading-relaxed">

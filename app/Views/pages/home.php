@@ -1,5 +1,6 @@
 <?php
 use App\Core\Helper;
+$heroCrestActive = $showHeroCrest ?? (setting('hero_crest_enabled', '1') === '1');
 ?>
 
 <!-- ==============================================================================
@@ -8,11 +9,15 @@ use App\Core\Helper;
 
 <!-- Hero Section with Looping 3D Extrusion Vector/Video Animation -->
 <section class="relative bg-[#0A2540] text-white overflow-hidden py-16 lg:py-24 border-b border-slate-800">
-    <!-- Subtle Grid Background -->
-    <div class="absolute inset-0 dark-tech-grid-pattern opacity-40 pointer-events-none"></div>
-    <div class="absolute inset-0 bg-gradient-to-b from-[#0A2540]/80 via-[#0A2540] to-[#0A2540] pointer-events-none"></div>
+    <!-- 3D Printer Background Photo -->
+    <img src="<?= Helper::asset('assets/img/hero-3d-printer.jpg') ?>"
+         alt="FDM 3D Printer Background"
+         class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none">
+    <!-- Navy Readability Overlay & Subtle Grid -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0A2540]/85 via-[#0A2540]/70 to-[#0A2540]/80 pointer-events-none"></div>
+    <div class="absolute inset-0 dark-tech-grid-pattern opacity-25 pointer-events-none"></div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 <?= $heroCrestActive ? 'xl:pr-40 2xl:pr-8' : '' ?>">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <!-- Hero Left: Historic Milestone Proclamation & Value Callouts -->
@@ -21,61 +26,58 @@ use App\Core\Helper;
                 <!-- Historic Milestone Golden Ribbon -->
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-xs font-bold tracking-wide backdrop-blur-md shadow-sm">
                     <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
-                    <span>Historic Milestone &bull; Sri Lanka Air Force</span>
+                    <span>Creality Ender-3 Pro &bull; Sri Lanka Air Force</span>
                 </div>
 
                 <!-- Primary Milestone Heading -->
                 <div class="space-y-3">
                     <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight leading-tight text-white">
-                        The Very First Official <br class="hidden sm:inline">
-                        <span class="text-blue-400">Additive Manufacturing</span> & <br class="hidden sm:inline">
-                        3D Printing Concept in SLAF History
+                        Creality <span class="text-blue-400">Ender-3 Pro</span> <br class="hidden sm:inline">
+                        FDM 3D Printer Technical Training Portal
                     </h1>
                     
                     <p class="text-xs sm:text-sm font-mono font-bold text-slate-300 uppercase tracking-wider">
-                        Driving Local Defense Innovation &bull; Self-Reliance &bull; Point-of-Need Supply Chain Readiness
+                        220 × 220 × 250 mm Build Volume &bull; MeanWell 24V 350W PSU &bull; 32-Bit Silent Architecture
                     </p>
                 </div>
 
-                <!-- Detailed Military Strategic Narrative -->
-                <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                    A breakthrough institutional engineering initiative establishing sovereign fabrication capabilities across 
-                    <strong class="text-white">DGCE, DGGE, DGP</strong>, and the <strong class="text-white">IT & Avionics Trade</strong>. 
-                    Enabling air-gapped parametric digital spare parts repositories, rapid aircraft maintenance tooling, and rigorous defense quality qualification.
-                </p>
-
                 <!-- Action CTAs: Launch Web App & Explore Tracks -->
-                <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                <div class="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-3">
                     <a href="#interactive-suite" 
-                       class="w-full sm:w-auto px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm tracking-wide shadow-xl shadow-blue-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                       class="w-full sm:w-auto px-6 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm tracking-wide shadow-xl shadow-blue-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fas fa-laptop-code text-base"></i>
                         <span>Launch Web App Portal</span>
                         <i class="fas fa-arrow-right text-xs"></i>
                     </a>
-                    <a href="#directorates" 
-                       class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 hover:border-slate-500 transition-all flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fas fa-shield-halved text-blue-400"></i>
-                        <span>Explore Directorate Tracks</span>
+                    <a href="#main-purpose" 
+                       class="w-full sm:w-auto px-6 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 hover:border-slate-500 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fas fa-cube text-blue-400"></i>
+                        <span>Purpose of 3D Printing</span>
+                    </a>
+                    <a href="<?= Helper::url('project-team') ?>" 
+                       class="w-full sm:w-auto px-6 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 hover:border-slate-500 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fas fa-users text-cyan-400"></i>
+                        <span>Project Team</span>
                     </a>
                 </div>
 
                 <!-- Live Key Readiness Indicators -->
                 <div class="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-slate-800/80 text-left">
                     <div>
-                        <div class="text-[11px] text-slate-400 font-semibold uppercase">Supported Branches</div>
-                        <div class="text-lg font-black text-white font-mono">4 <span class="text-xs text-blue-400 font-sans">Directorates</span></div>
+                        <div class="text-[11px] text-slate-400 font-semibold uppercase">Build Volume</div>
+                        <div class="text-lg font-black text-white font-mono">220³ <span class="text-xs text-blue-400 font-sans">220×220×250mm</span></div>
                     </div>
                     <div>
-                        <div class="text-[11px] text-slate-400 font-semibold uppercase">Intranet Protocol</div>
-                        <div class="text-lg font-black text-white font-mono">100% <span class="text-xs text-emerald-400 font-sans">Air-Gapped</span></div>
+                        <div class="text-[11px] text-slate-400 font-semibold uppercase">Power Supply</div>
+                        <div class="text-lg font-black text-white font-mono">350W <span class="text-xs text-emerald-400 font-sans">MeanWell 24V</span></div>
                     </div>
                     <div>
-                        <div class="text-[11px] text-slate-400 font-semibold uppercase">Flight Quality</div>
-                        <div class="text-lg font-black text-white font-mono">5-Phase <span class="text-xs text-blue-400 font-sans">Pre-Flight SOP</span></div>
+                        <div class="text-[11px] text-slate-400 font-semibold uppercase">Bed Surface</div>
+                        <div class="text-lg font-black text-white font-mono">C-MAG <span class="text-xs text-blue-400 font-sans">Magnetic Plate</span></div>
                     </div>
                     <div>
-                        <div class="text-[11px] text-slate-400 font-semibold uppercase">Material Envelope</div>
-                        <div class="text-lg font-black text-white font-mono">300°C <span class="text-xs text-amber-400 font-sans">PA-CF / PEEK</span></div>
+                        <div class="text-[11px] text-slate-400 font-semibold uppercase">Max Hotend Temp</div>
+                        <div class="text-lg font-black text-white font-mono">255°C <span class="text-xs text-amber-400 font-sans">PLA / PETG / ABS</span></div>
                     </div>
                 </div>
 
@@ -93,7 +95,7 @@ use App\Core\Helper;
                                 <span class="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></span>
                                 <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 font-mono">EXTRUDING ACTIVE</span>
                             </div>
-                            <span class="text-xs font-mono text-slate-400">SLAF-FDM-DEV-01</span>
+                            <span class="text-xs font-mono text-slate-400">ENDER-3 PRO (MK8)</span>
                         </div>
 
                         <!-- 3D Extrusion Vector Box -->
@@ -101,9 +103,9 @@ use App\Core\Helper;
                             
                             <!-- Telemetry Overlays -->
                             <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-                                <span>HOTEND: <strong class="text-blue-400">285°C</strong></span>
-                                <span>BED: <strong class="text-amber-400">100°C</strong></span>
-                                <span>FEED: <strong class="text-emerald-400">PA12-CF</strong></span>
+                                <span>HOTEND: <strong class="text-blue-400">205°C</strong></span>
+                                <span>BED: <strong class="text-amber-400">60°C</strong></span>
+                                <span>FEED: <strong class="text-emerald-400">PLA 1.75mm</strong></span>
                             </div>
 
                             <!-- Animated Layer Simulation -->
@@ -138,7 +140,7 @@ use App\Core\Helper;
                             <!-- Live Coordinate HUD -->
                             <div class="flex items-center justify-between text-[11px] font-mono text-cyan-400 border-t border-slate-900 pt-2">
                                 <span>STATUS: LAYER 142 / 310</span>
-                                <span>TOL: ±0.08mm</span>
+                                <span>TOL: ±0.10mm</span>
                             </div>
                         </div>
 
@@ -147,8 +149,8 @@ use App\Core\Helper;
                             <a href="<?= Helper::url('slicing-simulator') ?>" class="py-2.5 px-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl text-center transition">
                                 <i class="fas fa-calculator mr-1"></i> Slicing Calculator
                             </a>
-                            <a href="<?= Helper::url('preflight-checklist') ?>" class="py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl text-center transition border border-slate-700">
-                                <i class="fas fa-list-check mr-1"></i> Pre-Flight Check
+                            <a href="<?= Helper::url('hardware-anatomy') ?>" class="py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl text-center transition border border-slate-700">
+                                <i class="fas fa-cogs mr-1"></i> Hardware Anatomy
                             </a>
                         </div>
 
@@ -158,221 +160,175 @@ use App\Core\Helper;
 
         </div>
     </div>
+
+    <?php if ($heroCrestActive): ?>
+    <!-- Static Transparent SLAF Crest Logo -->
+    <div class="relative mt-6 flex justify-center xl:mt-0 xl:block xl:absolute xl:right-6 2xl:right-10 xl:top-10 xl:w-32 2xl:w-40 z-10 pointer-events-none select-none">
+        <img id="hero-crest-logo"
+             src="<?= Helper::asset('assets/img/slaf-crest.png') ?>"
+             alt="Sri Lanka Air Force Crest"
+             class="w-32 sm:w-36 xl:w-full h-auto object-contain drop-shadow-[0_12px_28px_rgba(15,23,42,0.55)]">
+    </div>
+    <?php endif; ?>
 </section>
 
 <!-- ==============================================================================
-     DIRECTORATES & TECHNICAL TRADES GRID (DGCE, DGGE, DGP, ITAV)
+     CREALITY ENDER-3 PRO HARDWARE OVERVIEW & SPECIFICATIONS
      ============================================================================== -->
-<section id="directorates" class="py-16 bg-white border-b border-slate-200">
+<section class="py-16 bg-slate-50 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5">
+                <div class="bg-white rounded-3xl border border-slate-200 p-4 shadow-lg overflow-hidden">
+                    <img src="<?= Helper::asset('assets/images/ender3-pro-full.jpg') ?>"
+                         alt="Creality Ender-3 Pro FDM 3D Printer"
+                         class="w-full h-72 sm:h-80 object-cover rounded-2xl">
+                    <div class="pt-4 px-2 pb-1 flex items-center justify-between text-xs">
+                        <span class="font-bold text-slate-900">Creality Ender-3 Pro (FDM)</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-mono font-bold">220 × 220 × 250 mm</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-5">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider border border-blue-100">
+                        Reference Training Hardware
+                    </span>
+                    <h2 class="text-3xl font-black text-slate-900 tracking-tight mt-2">
+                        Creality Ender-3 Pro Technical Specifications
+                    </h2>
+                    <p class="text-slate-600 text-sm mt-1">
+                        Open-architecture Cartesian FDM platform upgraded with a 40×40 Y-axis extrusion, UL-certified MeanWell 24V 350W power supply, and removable magnetic C-MAG build plate.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <?php foreach (array_slice($highlightSpecs ?? [], 0, 8) as $spec): ?>
+                        <div class="bg-white rounded-xl border border-slate-200 px-4 py-3 flex items-center justify-between gap-3 shadow-xs">
+                            <span class="text-xs text-slate-500 font-medium"><?= htmlspecialchars((string)($spec['spec_name'] ?? '')) ?></span>
+                            <span class="text-xs font-bold text-slate-900 font-mono text-right">
+                                <?= htmlspecialchars((string)($spec['spec_value'] ?? '')) ?> <?= htmlspecialchars((string)($spec['unit'] ?? '')) ?>
+                            </span>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+
+                <div class="flex flex-wrap gap-3 pt-1">
+                    <a href="<?= Helper::url('printer-components') ?>" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-sm">
+                        Explore All Components &rarr;
+                    </a>
+                    <a href="<?= Helper::url('hardware-anatomy') ?>" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs font-bold transition">
+                        Interactive Anatomy Viewer
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <?php if (!empty($featuredComponents)): ?>
+        <div class="space-y-6 pt-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-black text-slate-900 tracking-tight">Ender-3 Pro Core Subsystems</h3>
+                <a href="<?= Helper::url('printer-components') ?>" class="text-xs font-bold text-blue-600 hover:underline">View All Subsystems &rarr;</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <?php foreach (array_slice($featuredComponents, 0, 4) as $comp): ?>
+                    <a href="<?= Helper::url('printer-components') ?>" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:border-blue-500 hover:shadow-lg transition group">
+                        <div class="h-40 bg-slate-900 overflow-hidden">
+                            <img src="<?= Helper::asset($comp['image_url'] ?? 'assets/images/ender3-pro-full.jpg') ?>"
+                                 alt="<?= htmlspecialchars((string)($comp['name'] ?? 'Ender-3 Pro Component')) ?>"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        </div>
+                        <div class="p-4 space-y-1">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600"><?= htmlspecialchars((string)($comp['category'] ?? '')) ?></span>
+                            <h4 class="text-sm font-bold text-slate-900 line-clamp-1 group-hover:text-blue-600 transition"><?= htmlspecialchars((string)($comp['name'] ?? '')) ?></h4>
+                            <p class="text-xs text-slate-500 line-clamp-2"><?= htmlspecialchars((string)($comp['subtitle'] ?? '')) ?></p>
+                        </div>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </div>
+        <?php endif; ?>
+    </div>
+</section>
+
+<!-- ==============================================================================
+     THE MAIN PURPOSE OF A 3D PRINTER
+     ============================================================================== -->
+<section id="main-purpose" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         <div class="text-center max-w-3xl mx-auto space-y-3">
             <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider border border-blue-100">
-                Operational Branches
+                Core Concept
             </span>
             <h2 class="text-3xl font-black text-slate-900 tracking-tight">
-                Supported SLAF Directorates & Technical Trades
+                The main purpose of a 3D printer
             </h2>
-            <p class="text-slate-600 text-sm">
-                Targeted additive manufacturing solutions, digital CAD repository workflows, and qualified material profiles across Sri Lanka Air Force engineering directorates.
-            </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            <!-- 1. DGCE -->
-            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-col justify-between space-y-5 hover:border-blue-500 hover:bg-white hover:shadow-xl transition-all duration-300 group">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-black text-xs font-mono">DGCE</span>
-                        <i class="fas fa-building text-slate-400 group-hover:text-emerald-600 transition"></i>
-                    </div>
-                    <h3 class="font-bold text-slate-900 text-base group-hover:text-blue-600 transition">
-                        Directorate General of Civil Engineering
-                    </h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Topographical site modeling, airfield conduit adapters, concrete formwork jigs, and structural scale prototyping.
-                    </p>
-                    <div class="pt-2">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Core Materials:</span>
-                        <span class="text-xs font-mono font-medium text-emerald-700">PLA+, PETG, Concrete Casting TPU</span>
-                    </div>
-                </div>
-                <a href="<?= Helper::url('directorates/dgce') ?>" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1">
-                    Explore DGCE Track <i class="fas fa-arrow-right text-[10px]"></i>
-                </a>
-            </div>
-
-            <!-- 2. DGGE -->
-            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-col justify-between space-y-5 hover:border-blue-500 hover:bg-white hover:shadow-xl transition-all duration-300 group">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="px-3 py-1 rounded-lg bg-blue-50 text-blue-700 font-black text-xs font-mono">DGGE</span>
-                        <i class="fas fa-plane text-slate-400 group-hover:text-blue-600 transition"></i>
-                    </div>
-                    <h3 class="font-bold text-slate-900 text-base group-hover:text-blue-600 transition">
-                        Directorate General of General Engineering
-                    </h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Aircraft maintenance holding fixtures, borescope guide brackets, cabin replacement clips, and high-strength PA-CF carbon nylon gears.
-                    </p>
-                    <div class="pt-2">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Core Materials:</span>
-                        <span class="text-xs font-mono font-medium text-blue-700">PA12-CF, Polycarbonate, PEEK</span>
-                    </div>
-                </div>
-                <a href="<?= Helper::url('directorates/dgge') ?>" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1">
-                    Explore DGGE Track <i class="fas fa-arrow-right text-[10px]"></i>
-                </a>
-            </div>
-
-            <!-- 3. DGP -->
-            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-col justify-between space-y-5 hover:border-blue-500 hover:bg-white hover:shadow-xl transition-all duration-300 group">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-black text-xs font-mono">DGP</span>
-                        <i class="fas fa-database text-slate-400 group-hover:text-indigo-600 transition"></i>
-                    </div>
-                    <h3 class="font-bold text-slate-900 text-base group-hover:text-blue-600 transition">
-                        Directorate General of Planning
-                    </h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Transitioning physical spare parts into encrypted digital CAD repositories, military additive machinery qualification, and supply lead-time reduction.
-                    </p>
-                    <div class="pt-2">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Core Focus:</span>
-                        <span class="text-xs font-mono font-medium text-indigo-700">Digital Twins, Standardized Polymers</span>
-                    </div>
-                </div>
-                <a href="<?= Helper::url('directorates/dgp') ?>" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1">
-                    Explore DGP Track <i class="fas fa-arrow-right text-[10px]"></i>
-                </a>
-            </div>
-
-            <!-- 4. IT & Avionics -->
-            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-col justify-between space-y-5 hover:border-blue-500 hover:bg-white hover:shadow-xl transition-all duration-300 group">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="px-3 py-1 rounded-lg bg-sky-50 text-sky-700 font-black text-xs font-mono">ITAV</span>
-                        <i class="fas fa-microchip text-slate-400 group-hover:text-sky-600 transition"></i>
-                    </div>
-                    <h3 class="font-bold text-slate-900 text-base group-hover:text-blue-600 transition">
-                        IT & Avionics Technicians Trade
-                    </h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        IP65 weatherproof radar sensor node enclosures, telemetry housings, drone payload brackets, flight simulator switch panels, and digital twins.
-                    </p>
-                    <div class="pt-2">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Core Materials:</span>
-                        <span class="text-xs font-mono font-medium text-sky-700">ESD-PETG, Tough Resin, TPU 95A</span>
-                    </div>
-                </div>
-                <a href="<?= Helper::url('directorates/itav') ?>" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1">
-                    Explore ITAV Track <i class="fas fa-arrow-right text-[10px]"></i>
-                </a>
-            </div>
-
+        <div class="bg-slate-50 rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-sm">
+            <ul class="space-y-4 text-slate-700 text-base sm:text-lg leading-relaxed">
+                <li class="flex items-start gap-4">
+                    <span class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center text-sm shrink-0 mt-0.5 shadow-sm">
+                        <i class="fas fa-cube"></i>
+                    </span>
+                    <span>
+                        The main purpose of a 3D printer Module is to create a tangible 3D physical object based on a digital 3D model by adding material layer by layer. Unlike a normal printer that prints on paper, a 3D printer manufactures real components and items using materials such as plastic, resin, or metal.
+                    </span>
+                </li>
+            </ul>
         </div>
 
     </div>
 </section>
 
 <!-- ==============================================================================
-     3D TECHNOLOGY & MATERIALS OVERVIEW (FDM, SLA, SLS & Defense Materials)
+     PROJECT IMPLEMENTATION PLAN (6-Step Execution Roadmap)
      ============================================================================== -->
 <section class="py-16 bg-slate-50 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         <div class="text-center max-w-3xl mx-auto space-y-3">
             <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider border border-blue-100">
-                Technology Benchmarking
+                Execution Roadmap
             </span>
             <h2 class="text-3xl font-black text-slate-900 tracking-tight">
-                3D Printing Technologies & Aerospace Material Grades
+                Project Implementation Plan
             </h2>
             <p class="text-slate-600 text-sm">
-                Comparative analysis of FDM, SLA, and SLS additive manufacturing processes with certified thermoplastic properties.
+                Step-by-step assembly, wiring, firmware configuration, calibration, and validation workflow for the Creality Ender-3 Pro training unit.
             </p>
         </div>
 
-        <!-- 3 Tech Comparison Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <!-- 6 Implementation Steps Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <?php
+            $implSteps = [
+                ['num' => '01', 'title' => 'Parts Inspection', 'icon' => 'fa-clipboard-check', 'color' => 'bg-blue-600', 'desc' => 'Verify all delivered hardware, electronics, and tools against the bill of materials.'],
+                ['num' => '02', 'title' => 'Mechanical Assembly', 'icon' => 'fa-wrench', 'color' => 'bg-emerald-600', 'desc' => 'Assemble the aluminum frame, mount linear rods, lead screws, and belt drives; ensure smooth axis movement.'],
+                ['num' => '03', 'title' => 'Wiring & Power', 'icon' => 'fa-bolt', 'color' => 'bg-amber-600', 'desc' => 'Mount the mainboard and 24V power supply; wire motors, endstops, and heaters; run short-circuit checks.'],
+                ['num' => '04', 'title' => 'Firmware Upload', 'icon' => 'fa-microchip', 'color' => 'bg-indigo-600', 'desc' => 'Configure Marlin firmware parameters (steps/mm, bed size) and flash it to the controller board.'],
+                ['num' => '05', 'title' => 'Calibration', 'icon' => 'fa-sliders', 'color' => 'bg-sky-600', 'desc' => 'Level the print bed, test endstops, and run PID thermal tuning on the hotend and heated bed.'],
+                ['num' => '06', 'title' => 'Testing & Handover', 'icon' => 'fa-cube', 'color' => 'bg-rose-600', 'desc' => 'Print a 20mm test cube, adjust slicer settings, and finalize the technical documentation.'],
+            ];
+            foreach ($implSteps as $st):
+            ?>
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-blue-500 hover:shadow-md transition space-y-4">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                    <span class="text-xs font-mono font-black text-blue-600">01 / THERMAL EXTRUSION</span>
-                    <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-bold">Primary SLAF Tool</span>
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl <?= $st['color'] ?> text-white font-mono font-bold text-xs flex items-center justify-center shadow-sm">
+                            <?= $st['num'] ?>
+                        </span>
+                        <h3 class="text-base font-bold text-slate-900"><?= htmlspecialchars($st['title']) ?></h3>
+                    </div>
+                    <i class="fas <?= $st['icon'] ?> text-slate-400"></i>
                 </div>
-                <h3 class="text-lg font-bold text-slate-900">Fused Deposition Modeling (FDM / FFF)</h3>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                    Continuous thermoplastic filament heated past glass-transition temperature and extruded through a 0.4mm nozzle onto a heated bed.
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <?= htmlspecialchars($st['desc']) ?>
                 </p>
-                <div class="space-y-1.5 text-xs text-slate-700 font-medium">
-                    <div class="flex items-center justify-between border-b border-slate-50 py-1">
-                        <span class="text-slate-500">Tensile Strength:</span>
-                        <span class="font-mono font-bold">45 – 140 MPa (PA-CF)</span>
-                    </div>
-                    <div class="flex items-center justify-between border-b border-slate-50 py-1">
-                        <span class="text-slate-500">Layer Resolution:</span>
-                        <span class="font-mono font-bold">0.08 – 0.32 mm</span>
-                    </div>
-                    <div class="flex items-center justify-between py-1">
-                        <span class="text-slate-500">Best Application:</span>
-                        <span class="font-bold text-blue-700">Flight line tooling & fixtures</span>
-                    </div>
-                </div>
             </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                    <span class="text-xs font-mono font-black text-indigo-600">02 / PHOTOPOLYMERIZATION</span>
-                    <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-bold">High Precision</span>
-                </div>
-                <h3 class="text-lg font-bold text-slate-900">Stereolithography (SLA / MSLA)</h3>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                    405nm UV light selectively solidifies liquid resin layer by layer through a 12K LCD mask for microscopic dimensional fidelity.
-                </p>
-                <div class="space-y-1.5 text-xs text-slate-700 font-medium">
-                    <div class="flex items-center justify-between border-b border-slate-50 py-1">
-                        <span class="text-slate-500">Tensile Strength:</span>
-                        <span class="font-mono font-bold">50 – 75 MPa</span>
-                    </div>
-                    <div class="flex items-center justify-between border-b border-slate-50 py-1">
-                        <span class="text-slate-500">Layer Resolution:</span>
-                        <span class="font-mono font-bold">0.01 – 0.05 mm (10μm)</span>
-                    </div>
-                    <div class="flex items-center justify-between py-1">
-                        <span class="text-slate-500">Best Application:</span>
-                        <span class="font-bold text-indigo-700">Avionics sensors & connectors</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                    <span class="text-xs font-mono font-black text-purple-600">03 / POWDER BED FUSION</span>
-                    <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-700 text-[10px] font-bold">Supportless</span>
-                </div>
-                <h3 class="text-lg font-bold text-slate-900">Selective Laser Sintering (SLS)</h3>
-                <p class="text-xs text-slate-600 leading-relaxed">
-                    High-powered $CO_2$ laser sinters polymer powder (Nylon PA12) without requiring support structures for complex internal manifolds.
-                </p>
-                <div class="space-y-1.5 text-xs text-slate-700 font-medium">
-                    <div class="flex items-center justify-between border-b border-slate-50 py-1">
-                        <span class="text-slate-500">Tensile Strength:</span>
-                        <span class="font-mono font-bold">48 – 65 MPa Isotropic</span>
-                    </div>
-                    <div class="flex items-center justify-between border-b border-slate-50 py-1">
-                        <span class="text-slate-500">Layer Resolution:</span>
-                        <span class="font-mono font-bold">0.06 – 0.12 mm</span>
-                    </div>
-                    <div class="flex items-center justify-between py-1">
-                        <span class="text-slate-500">Best Application:</span>
-                        <span class="font-bold text-purple-700">Fuel & hydraulic ducting</span>
-                    </div>
-                </div>
-            </div>
-
+            <?php endforeach; ?>
         </div>
 
     </div>
@@ -392,11 +348,11 @@ use App\Core\Helper;
                 Trainee & Technician Interactive Tools
             </h2>
             <p class="text-slate-600 text-sm">
-                Built-in air-gapped web applications providing real-time slicing calculation, subsystem anatomy diagnostics, 5-phase pre-flight clearance, and video tutorial archives.
+                Built-in air-gapped web applications providing real-time slicing calculation, subsystem anatomy diagnostics, and video tutorial archives.
             </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             
             <!-- Tool 1: Slicing Calculator -->
             <a href="<?= Helper::url('slicing-simulator') ?>" class="bg-slate-50 rounded-3xl border border-slate-200 p-7 flex flex-col justify-between space-y-6 hover:bg-white hover:border-blue-600 hover:shadow-xl transition-all duration-300 group">
@@ -434,24 +390,6 @@ use App\Core\Helper;
                 </div>
             </a>
 
-            <!-- Tool 3: 5-Phase Pre-Flight Checklist -->
-            <a href="<?= Helper::url('preflight-checklist') ?>" class="bg-slate-50 rounded-3xl border border-slate-200 p-7 flex flex-col justify-between space-y-6 hover:bg-white hover:border-blue-600 hover:shadow-xl transition-all duration-300 group">
-                <div class="space-y-4">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-xl shadow-md shadow-emerald-600/20 group-hover:scale-110 transition">
-                        <i class="fas fa-list-check"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition">
-                        5-Phase Pre-Flight Checklist
-                    </h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        Rigorous 15-point flight qualification checklist before executing additive manufacturing jobs.
-                    </p>
-                </div>
-                <div class="text-xs font-bold text-blue-600 flex items-center gap-1">
-                    Open Pre-Flight Tool <i class="fas fa-arrow-right text-[10px]"></i>
-                </div>
-            </a>
-
             <!-- Tool 4: Video Training Hub -->
             <a href="<?= Helper::url('videos') ?>" class="bg-slate-50 rounded-3xl border border-slate-200 p-7 flex flex-col justify-between space-y-6 hover:bg-white hover:border-blue-600 hover:shadow-xl transition-all duration-300 group">
                 <div class="space-y-4">
@@ -476,7 +414,7 @@ use App\Core\Helper;
 </section>
 
 <!-- ==============================================================================
-     STRUCTURED 8-MODULE TRAINING CURRICULUM OVERVIEW
+     STRUCTURED 9-MODULE TRAINING CURRICULUM OVERVIEW
      ============================================================================== -->
 <section class="py-16 bg-slate-50 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -484,20 +422,25 @@ use App\Core\Helper;
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
                 <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider border border-blue-100">
-                    SLAF Trainee Curriculum
+                    Project &amp; Training Curriculum
                 </span>
                 <h2 class="text-3xl font-black text-slate-900 tracking-tight mt-2">
-                    8-Module Certified Additive Training Syllabus
+                    9-Module Ender-3 Pro Training &amp; Project Syllabus
                 </h2>
-                <p class="text-slate-600 text-sm mt-1">From fundamental thermodynamics to aerospace-grade composite slicing and metrology.</p>
+                <p class="text-slate-600 text-sm mt-1">From project coordination and filament research to Marlin firmware, testing, user manual, and web hosting.</p>
             </div>
             <a href="<?= Helper::url('training') ?>" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition shadow-sm shrink-0">
                 View Full Curriculum &rarr;
             </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <?php foreach (array_slice($trainingModules ?? [], 0, 8) as $m): ?>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <?php foreach (array_slice($trainingModules ?? [], 0, 9) as $m): 
+                $firstLesson = $m['lessons'][0] ?? null;
+                $lessonUrl = $firstLesson
+                    ? Helper::url('training/lesson/' . ($firstLesson['slug'] ?? $firstLesson['id']))
+                    : Helper::url('training#module-' . (int)$m['module_number']);
+            ?>
                 <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-blue-500 hover:shadow-md transition flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
                         <div class="flex items-center justify-between text-xs">
@@ -507,7 +450,7 @@ use App\Core\Helper;
                         <h3 class="text-sm font-bold text-slate-900 line-clamp-2"><?= htmlspecialchars($m['title']) ?></h3>
                         <p class="text-xs text-slate-500 line-clamp-2"><?= htmlspecialchars($m['description']) ?></p>
                     </div>
-                    <a href="<?= Helper::url('training') ?>" class="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1">
+                    <a href="<?= $lessonUrl ?>" class="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1">
                         Explore Lessons <i class="fas fa-chevron-right text-[9px]"></i>
                     </a>
                 </div>
@@ -518,29 +461,127 @@ use App\Core\Helper;
 </section>
 
 <!-- ==============================================================================
-     INSTRUCTOR & CMS BANNER
+     HOW TO SLICE AND SAVE G-CODE FILE TO THE SD CARD (STEP-BY-STEP)
      ============================================================================== -->
-<section class="py-12 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-gradient-to-r from-[#0A2540] via-[#0F172A] to-[#0A2540] rounded-3xl p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl border border-slate-800">
-            <div class="space-y-3 max-w-2xl text-center lg:text-left">
-                <span class="px-3.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold border border-blue-400/30 uppercase tracking-wider">
-                    Administrative Access
+<section id="slice-save-sdcard" class="py-16 bg-slate-100/80 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider border border-blue-100">
+                Repetier-Host &amp; CuraEngine Guide
+            </span>
+            <h2 class="text-3xl font-black text-slate-900 tracking-tight">
+                How to Slice and Save to G code file to the SD Card
+            </h2>
+            <p class="text-slate-600 text-sm">
+                Step-by-step visual guide from loading your 3D model and slicing with CuraEngine to exporting the <code>.gcode</code> file for SD card printing (click any image to zoom).
+            </p>
+        </div>
+
+        <?php
+        $sliceSteps = [
+            ['num' => '01', 'title' => 'Open the Slicer Tab', 'desc' => 'After loading your 3D STL model in Repetier-Host, click the Slicer tab on the top-right panel.', 'img' => 'assets/images/slicing-guide/step1-open-slicer.png'],
+            ['num' => '02', 'title' => 'Click "Slice with CuraEngine"', 'desc' => 'Review Quality (0.2 mm), Infill (20%), and Speed settings, then click Slice with CuraEngine.', 'img' => 'assets/images/slicing-guide/step2-slice-curaengine.png'],
+            ['num' => '03', 'title' => 'Click "Save for SD Print"', 'desc' => 'Inspect the Print Preview (layers, time, filament needed) and click Save for SD Print.', 'img' => 'assets/images/slicing-guide/step3-save-sd-print.jpg'],
+            ['num' => '04', 'title' => 'Confirm "Save G-Code for Direct Print"', 'desc' => 'Ensure Start & End Code is checked so homing/heating commands run properly, then click Save.', 'img' => 'assets/images/slicing-guide/step4-confirm-save.jpg'],
+            ['num' => '05', 'title' => 'Name & Save as G-Code File', 'desc' => 'Enter a file name (e.g., XYZ Cube), verify Save as type is G-Code, and save directly to your folder or SD card.', 'img' => 'assets/images/slicing-guide/step5-name-gcode-file.png'],
+            ['num' => '06', 'title' => 'Verify Saved G-Code File for SD Card', 'desc' => 'Confirm the generated G-Code file is saved cleanly and copy it onto the printer microSD/TF card to start printing.', 'img' => 'assets/images/slicing-guide/step6-gcode-saved.png'],
+        ];
+        ?>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <?php foreach ($sliceSteps as $st): ?>
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:border-blue-500 hover:shadow-lg transition group cursor-pointer flex flex-col justify-between"
+                 onclick="window.openLightbox('<?= Helper::asset($st['img']) ?>', 'Step <?= $st['num'] ?>: <?= addslashes($st['title']) ?>', '<?= addslashes($st['desc']) ?>')">
+                <div>
+                    <div class="aspect-video bg-slate-900 overflow-hidden relative border-b border-slate-200" style="aspect-ratio: 16 / 9;">
+                        <img src="<?= Helper::asset($st['img']) ?>"
+                             alt="Step <?= $st['num'] ?>: <?= htmlspecialchars($st['title'], ENT_QUOTES, 'UTF-8') ?>"
+                             class="w-full h-full object-contain bg-slate-950 group-hover:scale-105 transition duration-300">
+                        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                            <span class="w-11 h-11 rounded-full bg-blue-600 flex items-center justify-center text-base shadow-lg">
+                                <i class="fas fa-search-plus"></i>
+                            </span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#0A2540]/90 text-[#FFD700] text-[10px] font-mono font-bold border border-slate-700">
+                            STEP <?= $st['num'] ?>
+                        </span>
+                    </div>
+                    <div class="p-5 space-y-1.5">
+                        <h3 class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition">
+                            <?= htmlspecialchars($st['title'], ENT_QUOTES, 'UTF-8') ?>
+                        </h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            <?= htmlspecialchars($st['desc'], ENT_QUOTES, 'UTF-8') ?>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<!-- ==============================================================================
+     PROJECT & TRAINING PHOTO GALLERY
+     ============================================================================== -->
+<section id="home-gallery" class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <span class="px-3 py-1 rounded-full bg-cyan-50 text-cyan-700 text-xs font-bold uppercase tracking-wider border border-cyan-100">
+                    Visual Documentation
                 </span>
-                <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                    SLAF Instructor & Course Administrator Portal
-                </h3>
-                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                    Manage training modules, edit hardware maintenance specifications, upload defense video demonstrations, configure directorate curricula, and inspect audit logs.
+                <h2 class="text-3xl font-black text-slate-900 tracking-tight mt-2">
+                    Project &amp; Training Photo Gallery
+                </h2>
+                <p class="text-slate-600 text-sm mt-1">
+                    Ender-3 Pro mechanical assembly, wiring, calibration prints, and workshop training highlights.
                 </p>
             </div>
-            <div class="shrink-0 flex items-center gap-4">
-                <a href="<?= Helper::url('admin/login') ?>" 
-                   class="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-xl shadow-blue-600/30 transition flex items-center gap-2 cursor-pointer">
-                    <i class="fas fa-lock"></i>
-                    <span>Instructor Admin Login</span>
-                </a>
-            </div>
+            <a href="<?= Helper::url('gallery') ?>" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition shadow-sm shrink-0">
+                View Full Gallery &rarr;
+            </a>
         </div>
+
+        <?php if (!empty($galleryHighlights)): ?>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <?php foreach (array_slice($galleryHighlights, 0, 6) as $img): ?>
+                <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:bg-white hover:border-blue-500 hover:shadow-lg transition group cursor-pointer flex flex-col justify-between"
+                     onclick="window.openLightbox('<?= Helper::asset($img['image_url'] ?? 'assets/images/ender3-pro-full.jpg') ?>', '<?= addslashes((string)($img['title'] ?? '')) ?>', '<?= addslashes((string)($img['description'] ?? '')) ?>')">
+                    <div>
+                        <div class="aspect-[4/3] bg-slate-950 overflow-hidden relative" style="aspect-ratio: 4 / 3;">
+                            <img src="<?= Helper::asset($img['image_url'] ?? 'assets/images/ender3-pro-full.jpg') ?>"
+                                 alt="<?= htmlspecialchars((string)($img['title'] ?? 'Ender-3 Pro Gallery Photo'), ENT_QUOTES, 'UTF-8') ?>"
+                                 class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <div class="absolute inset-0 bg-slate-950/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                                <span class="w-11 h-11 rounded-full bg-blue-600 flex items-center justify-center text-base shadow-lg">
+                                    <i class="fas fa-search-plus"></i>
+                                </span>
+                            </div>
+                            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-slate-950/80 text-cyan-300 text-[10px] font-bold">
+                                <?= htmlspecialchars((string)($img['category'] ?? 'Gallery'), ENT_QUOTES, 'UTF-8') ?>
+                            </span>
+                            <?php if (!empty($img['stage_tag'])): ?>
+                            <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-blue-900/90 text-white text-[10px] font-mono font-bold">
+                                <?= htmlspecialchars((string)$img['stage_tag'], ENT_QUOTES, 'UTF-8') ?>
+                            </span>
+                            <?php endif; ?>
+                        </div>
+                        <div class="p-5 space-y-1.5">
+                            <h3 class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition line-clamp-1">
+                                <?= htmlspecialchars((string)($img['title'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
+                            </h3>
+                            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                                <?= htmlspecialchars((string)($img['description'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+        <?php else: ?>
+        <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center text-sm text-slate-500">
+            No gallery photos uploaded yet. Instructors can upload photos from the Admin Panel.
+        </div>
+        <?php endif; ?>
     </div>
 </section>

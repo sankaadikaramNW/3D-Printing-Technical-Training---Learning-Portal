@@ -139,7 +139,16 @@ use App\Core\Helper;
             <!-- Right Sidebar Column: Full Technical Specifications Matrix -->
             <div class="lg:col-span-4">
                 <div class="sticky top-28 space-y-6">
-                    
+                    <div class="rounded-3xl bg-white p-3 border border-slate-200 shadow-md overflow-hidden">
+                        <img src="<?= Helper::asset('assets/images/ender3-pro-full.jpg') ?>"
+                             alt="Creality Ender-3 Pro Training Printer"
+                             class="w-full h-52 object-cover rounded-2xl">
+                        <div class="pt-3 px-2 pb-1 text-xs font-bold text-slate-900 flex items-center justify-between">
+                            <span>Creality Ender-3 Pro</span>
+                            <span class="text-blue-600 font-mono">220×220×250mm</span>
+                        </div>
+                    </div>
+
                     <div class="rounded-3xl bg-slate-950 text-white p-6 border border-slate-800 shadow-xl">
                         <div class="flex items-center space-x-2 pb-4 border-b border-slate-800">
                             <i class="fas fa-microchip text-cyan-400"></i>

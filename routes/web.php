@@ -9,6 +9,12 @@
 // 1. Public Educational & Training Routes
 // ==========================================
 $router->get('/', 'HomeController@index');
+$router->get('/home', 'HomeController@index');
+$router->get('/index.php', 'HomeController@index');
+$router->get('/project-team', 'PageController@projectTeam');
+$router->get('/project-report', 'PageController@projectReport');
+$router->get('/project-implementation-plan', 'PageController@projectImplementationPlan');
+$router->get('/competency-project-role', 'PageController@competencyProjectRole');
 $router->get('/about-project', 'PageController@aboutProject');
 $router->get('/3d-printing-fundamentals', 'PageController@fundamentals');
 $router->get('/fdm-technology', 'PageController@fdmTechnology');
@@ -28,6 +34,7 @@ $router->get('/final-project', 'PageController@finalProject');
 // Interactive Web Application Tools (SLAF Trainee & Technician Apps)
 $router->get('/slicing-simulator', 'AppToolsController@slicingCalculator');
 $router->get('/hardware-anatomy', 'AppToolsController@hardwareAnatomy');
+$router->get('/3d-modeling-software', 'AppToolsController@modelingSoftware');
 $router->get('/preflight-checklist', 'AppToolsController@preflightChecklist');
 
 // SLAF Directorates & Defense Tracks
@@ -47,9 +54,16 @@ $router->get('/training/lesson/{slug}', 'TrainingController@lesson');
 $router->get('/videos', 'VideoController@index');
 $router->get('/gallery', 'GalleryController@index');
 
-// Projects Showcase
-$router->get('/projects', 'ProjectController@index');
-$router->get('/projects/show/{slug}', 'ProjectController@show');
+// Graceful redirects for removed showcase routes
+$router->get('/projects', function () {
+    \App\Core\Helper::redirect('');
+});
+$router->get('/projects/show/{slug}', function () {
+    \App\Core\Helper::redirect('');
+});
+$router->get('/parts', function () {
+    \App\Core\Helper::redirect('');
+});
 
 // Interactive Knowledge Quizzes & API
 $router->get('/quiz', 'QuizController@index');
@@ -131,7 +145,14 @@ $router->any('/admin/videos/delete/{id}', 'Admin\\VideoAdminController@delete');
 $router->get('/admin/gallery', 'Admin\\GalleryAdminController@index');
 $router->get('/admin/gallery/create', 'Admin\\GalleryAdminController@create');
 $router->post('/admin/gallery/store', 'Admin\\GalleryAdminController@store');
+$router->get('/admin/gallery/edit/{id}', 'Admin\\GalleryAdminController@edit');
+$router->post('/admin/gallery/update/{id}', 'Admin\\GalleryAdminController@update');
 $router->any('/admin/gallery/delete/{id}', 'Admin\\GalleryAdminController@delete');
+
+// Admin Project Team Photos CRUD
+$router->get('/admin/team', 'Admin\\TeamAdminController@index');
+$router->post('/admin/team/upload/{sno}', 'Admin\\TeamAdminController@upload');
+$router->post('/admin/team/delete/{sno}', 'Admin\\TeamAdminController@delete');
 
 // Admin Projects CRUD
 $router->get('/admin/projects', 'Admin\\ProjectAdminController@index');
@@ -188,6 +209,7 @@ $router->any('/admin/media/delete/{id}', 'Admin\\MediaAdminController@delete');
 // Admin Settings & Technical Specifications
 $router->get('/admin/settings', 'Admin\\SettingAdminController@index');
 $router->post('/admin/settings/update', 'Admin\\SettingAdminController@updateSettings');
+$router->post('/admin/settings/toggle-hero-crest', 'Admin\\SettingAdminController@toggleHeroCrest');
 $router->get('/admin/settings/printer-specs', 'Admin\\SettingAdminController@printerSpecs');
 $router->post('/admin/settings/printer-specs/update', 'Admin\\SettingAdminController@updateSpecs');
 

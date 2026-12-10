@@ -87,12 +87,5 @@ use App\Core\Helper;
 
         </div>
 
-        <div class="text-center pt-8">
-            <a href="<?= Helper::url('projects') ?>" class="inline-flex items-center space-x-2 px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition-all">
-                <span>Explore Fabricated Project Case Studies</span>
-                <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
-
     </div>
 </section>

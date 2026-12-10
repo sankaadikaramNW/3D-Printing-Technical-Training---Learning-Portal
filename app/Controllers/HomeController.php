@@ -9,6 +9,7 @@ use App\Models\Project;
 use App\Models\Video;
 use App\Models\GalleryImage;
 use App\Models\PrinterComponent;
+use App\Models\SiteSetting;
 
 class HomeController extends Controller
 {
@@ -43,7 +44,8 @@ class HomeController extends Controller
             'featuredProjects' => $featuredProjects,
             'featuredVideos' => $featuredVideos,
             'galleryHighlights' => $galleryHighlights,
-            'featuredComponents' => $featuredComponents
+            'featuredComponents' => $featuredComponents,
+            'showHeroCrest' => SiteSetting::get('hero_crest_enabled', '1') === '1'
         ]);
     }
 }

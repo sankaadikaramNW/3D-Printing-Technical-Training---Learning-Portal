@@ -46,6 +46,14 @@ use App\Core\Helper;
                     <?= htmlspecialchars($stage['summary']) ?>
                 </div>
 
+                <?php if (!empty($stage['image_url'])): ?>
+                <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 h-56 sm:h-64">
+                    <img src="<?= Helper::asset($stage['image_url']) ?>"
+                         alt="<?= htmlspecialchars($stage['title']) ?>"
+                         class="w-full h-full object-cover">
+                </div>
+                <?php endif; ?>
+
                 <div class="text-xs text-slate-600 leading-relaxed space-y-2">
                     <span class="font-bold text-slate-900 block">Technical Implementation Details:</span>
                     <p><?= htmlspecialchars($stage['detailed_description']) ?></p>

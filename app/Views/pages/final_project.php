@@ -27,19 +27,24 @@
                         <strong>Problem Statement:</strong> Traditional technical training programs frequently face high acquisition costs and closed-architecture barriers with commercial industrial 3D printers, preventing trainees from interacting directly with motion kinematics, PID temperature tuning, and hardware integration.
                     </p>
                     <p>
-                        <strong>Proposed Solution:</strong> Design and fabricate an open-architecture, robust, 220×220×250 mm build volume FDM 3D printer module equipped with 32-bit silent stepper control, direct-drive extrusion, and an interactive digital learning portal for complete hands-on pedagogy.
+                        <strong>Proposed Solution:</strong> Deploy and document a Creality Ender-3 Pro open-architecture, 220×220×250 mm build volume FDM 3D printer module featuring a 40×40 Y-axis V-slot base, MeanWell 24V 350W power supply, 32-bit V4.2.2 control board, magnetic C-MAG bed, and an interactive digital learning portal for hands-on pedagogy.
                     </p>
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-md">
+                    <img src="<?= base_url('assets/images/ender3-pro-full.jpg') ?>"
+                         alt="Creality Ender-3 Pro FDM 3D Printer"
+                         class="w-full h-64 object-cover">
                 </div>
             </div>
 
             <div class="bg-slate-900 rounded-2xl p-6 sm:p-8 text-white border border-slate-800 shadow-xl space-y-4">
                 <h3 class="text-lg font-bold text-cyan-400 border-b border-white/10 pb-3 flex items-center gap-2">
-                    <i class="fas fa-microchip"></i> Key Technical Specifications
+                    <i class="fas fa-microchip"></i> Creality Ender-3 Pro Specifications
                 </h3>
                 <div class="grid grid-cols-2 gap-4 text-xs sm:text-sm">
                     <div>
                         <span class="text-slate-400 block">Kinematics:</span>
-                        <strong class="text-white">Cartesian XZ-Head / Y-Bed</strong>
+                        <strong class="text-white">Cartesian XZ-Head / 40×40 Y-Bed</strong>
                     </div>
                     <div>
                         <span class="text-slate-400 block">Build Envelope:</span>
@@ -47,27 +52,27 @@
                     </div>
                     <div>
                         <span class="text-slate-400 block">Max Hotend Temp:</span>
-                        <strong class="text-white">260°C (All-Metal Ready)</strong>
+                        <strong class="text-white">255°C (MK8 PTFE-Lined)</strong>
                     </div>
                     <div>
                         <span class="text-slate-400 block">Max Bed Temp:</span>
-                        <strong class="text-white">100°C (24V Heated Bed)</strong>
+                        <strong class="text-white">110°C (24V Magnetic C-MAG)</strong>
                     </div>
                     <div>
                         <span class="text-slate-400 block">Mainboard:</span>
-                        <strong class="text-white">32-Bit ARM Cortex-M4</strong>
+                        <strong class="text-white">Creality V4.2.2 32-Bit</strong>
                     </div>
                     <div>
-                        <span class="text-slate-400 block">Stepper Drivers:</span>
-                        <strong class="text-white">TMC2209 Silent UART</strong>
+                        <span class="text-slate-400 block">Power Supply:</span>
+                        <strong class="text-white">MeanWell LRS-350-24 (350W)</strong>
                     </div>
                     <div>
                         <span class="text-slate-400 block">Extrusion:</span>
-                        <strong class="text-white">Dual-Gear Direct Drive</strong>
+                        <strong class="text-white">MK8 Bowden (1.75mm)</strong>
                     </div>
                     <div>
                         <span class="text-slate-400 block">Firmware:</span>
-                        <strong class="text-white">Marlin 2.1.x / Klipper Capable</strong>
+                        <strong class="text-white">Marlin 2.0.x / 2.1.x</strong>
                     </div>
                 </div>
             </div>
@@ -84,27 +89,27 @@
                 <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center font-bold">1</div>
                 <h3 class="text-lg font-bold text-brand-navy">CAD Design & Structural Rigidity</h3>
                 <p class="text-slate-600 text-sm leading-relaxed">
-                    2020 and 2040 V-slot aluminum extrusions engineered with gusset plates to resist torsional flex during high-acceleration toolhead travels.
+                    40×40 Y-axis and 20×40 V-slot aluminum extrusions assembled orthogonally with POM V-wheels to eliminate Y-bed wobble during print acceleration.
                 </p>
-                <div class="text-xs text-cyan-600 font-semibold">Outcome: Zero frame resonance at 60 mm/s</div>
+                <div class="text-xs text-cyan-600 font-semibold">Outcome: Zero bed wobble at 60 mm/s</div>
             </div>
 
             <!-- Phase 2 -->
             <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
                 <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">2</div>
-                <h3 class="text-lg font-bold text-brand-navy">Electronics & Harness Wiring</h3>
+                <h3 class="text-lg font-bold text-brand-navy">Electronics &amp; MeanWell PSU Integration</h3>
                 <p class="text-slate-600 text-sm leading-relaxed">
-                    Crimped JST connectors, braided cable sleeving, thermal runaway fail-safe routines, and dedicated MOSFET isolation for the 220W heated bed.
+                    UL-certified MeanWell 24V 350W power supply, XT60 bed connector inspection, thermal runaway fail-safe routines, and Creality V4.2.2 32-bit board wiring.
                 </p>
-                <div class="text-xs text-blue-600 font-semibold">Outcome: Certified electrical safety & clean routing</div>
+                <div class="text-xs text-blue-600 font-semibold">Outcome: Certified electrical safety &amp; clean routing</div>
             </div>
 
             <!-- Phase 3 -->
             <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
                 <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">3</div>
-                <h3 class="text-lg font-bold text-brand-navy">Calibration & Print Validation</h3>
+                <h3 class="text-lg font-bold text-brand-navy">Calibration &amp; Print Validation</h3>
                 <p class="text-slate-600 text-sm leading-relaxed">
-                    E-step calibration (415 steps/mm for dual-gear), PID autotuning at 210°C / 60°C, and 20mm XYZ test cubes achieving ±0.08mm dimensional accuracy.
+                    MK8 Bowden E-step calibration (93 steps/mm), PID autotuning at 205°C / 60°C, 4-corner paper bed leveling, and 20mm XYZ test cubes achieving ±0.10mm accuracy.
                 </p>
                 <div class="text-xs text-emerald-600 font-semibold">Outcome: Institutional verification benchmark passed</div>
             </div>

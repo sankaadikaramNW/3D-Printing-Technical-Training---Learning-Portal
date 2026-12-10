@@ -14,6 +14,7 @@ use App\Models\TroubleshootingIssue;
 use App\Models\ContactMessage;
 use App\Models\AuditLog;
 use App\Models\Admin;
+use App\Models\SiteSetting;
 
 class DashboardController extends Controller
 {
@@ -44,7 +45,8 @@ class DashboardController extends Controller
             'stats' => $stats,
             'recentLogs' => $recentLogs,
             'recentMessages' => $recentMessages,
-            'recentArticles' => $recentArticles
+            'recentArticles' => $recentArticles,
+            'heroCrestEnabled' => SiteSetting::get('hero_crest_enabled', '1') === '1'
         ], 'admin');
     }
 }
